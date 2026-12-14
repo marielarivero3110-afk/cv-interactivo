@@ -216,6 +216,38 @@
     }
     .nav-icon-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
+    /* Language toggle */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      padding: .28rem .55rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: .76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition), color var(--transition);
+    }
+    .lang-toggle:hover {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+    .lang-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .lang-toggle .lang-opt.active { color: var(--accent); }
+    .lang-toggle .lang-sep { opacity: .45; }
+    .nav-drawer-lang {
+      margin-top: .75rem;
+      padding-top: .75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-start;
+      padding-inline: .9rem;
+    }
+
     /* Hamburger (mobile) */
     .nav-hamburger {
       display: none;
@@ -1460,11 +1492,11 @@
 
     <div class="nav-right">
       <ul class="nav-links" role="list">
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="#habilidades">Qué aporto</a></li>
-        <li><a href="#experiencia">Experiencia</a></li>
-        <li><a href="#proyectos">Proyectos</a></li>
-        <li><a href="#chat" data-open-chat="true">Chat IA</a></li>
+        <li><a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a></li>
+        <li><a href="#habilidades" data-i18n="nav.aporto">Qué aporto</a></li>
+        <li><a href="#experiencia" data-i18n="nav.exp">Experiencia</a></li>
+        <li><a href="#proyectos" data-i18n="nav.proj">Proyectos</a></li>
+        <li><a href="#chat" data-open-chat="true" data-i18n="nav.chat">Chat IA</a></li>
       </ul>
 
       <div class="nav-icons">
@@ -1486,6 +1518,11 @@
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
         </a>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Cambiar idioma a inglés">
+          <span class="lang-opt active" data-lang-opt="es">ES</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
       </div>
 
       <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav-drawer" type="button">
@@ -1502,23 +1539,21 @@
     <button class="nav-drawer-close" id="nav-drawer-close" aria-label="Cerrar menú" type="button">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
-    <a href="#sobre-mi" class="nav-drawer-link">Sobre mí</a>
-    <a href="#habilidades" class="nav-drawer-link">Qué aporto</a>
-    <a href="#experiencia" class="nav-drawer-link">Experiencia</a>
-    <a href="#proyectos" class="nav-drawer-link">Proyectos</a>
-    <a href="#chat" class="nav-drawer-link" data-open-chat="true">Chat IA</a>
+    <a href="#sobre-mi" class="nav-drawer-link" data-i18n="nav.about">Sobre mí</a>
+    <a href="#habilidades" class="nav-drawer-link" data-i18n="nav.aporto">Qué aporto</a>
+    <a href="#experiencia" class="nav-drawer-link" data-i18n="nav.exp">Experiencia</a>
+    <a href="#proyectos" class="nav-drawer-link" data-i18n="nav.proj">Proyectos</a>
+    <a href="#chat" class="nav-drawer-link" data-open-chat="true" data-i18n="nav.chat">Chat IA</a>
+    <div class="nav-drawer-lang">
+      <button class="lang-toggle" id="lang-toggle-mobile" type="button" aria-label="Cambiar idioma a inglés">
+        <span class="lang-opt active" data-lang-opt="es">ES</span>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <span class="lang-opt" data-lang-opt="en">EN</span>
+      </button>
+    </div>
   </div>
 </div>
 
-<!-- =============================================
-     INTRO SPLASH
-============================================= -->
-<section class="intro-splash" id="inicio" aria-label="Bienvenida">
-  <p class="intro-question">¿Buscas a alguien que convierta datos desordenados en decisiones claras?</p>
-  <a class="intro-arrow" href="#hero" aria-label="Bajar a la presentación: Hola, soy Mariela">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-  </a>
-</section>
 
 <!-- =============================================
      HERO
@@ -1526,7 +1561,7 @@
 <header class="hero" id="hero" role="banner">
   <div class="container">
     <div class="hero-row">
-      <h1 class="hero-name" id="hero-heading">¡Hola, soy <span>Mariela</span>!</h1>
+      <h1 class="hero-name" id="hero-heading" data-i18n-html="hero.greeting">¡Hola, soy <span>Mariela</span>!</h1>
       <div class="hero-social" aria-label="Contacto directo">
         <a
           class="circle-icon-btn"
@@ -1560,15 +1595,15 @@
     <div class="container">
       <div class="about-grid">
         <div class="about-col-left reveal">
-          <p class="about-text">
+          <p class="about-text" data-i18n="about.text">
             Mi camino empezó en los datos y me llevó hasta las decisiones de negocio. Con una base en Data Science, sumé Digital Business para entender no solo qué dicen los números, sino qué hacer con ellos. Esa mezcla me ha llevado a Product Marketing en una empresa de AdTech y a diseñar una estrategia de CRM para Sweet Space Museum, que hoy les ayuda a entender mejor a quién le venden. Quiero seguir recorriendo ese camino en roles de análisis e insights, donde los datos se convierten en historias que mueven a las organizaciones.
           </p>
           <p class="about-location">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 7-8 13-8 13S4 17 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Madrid, España
+            <span data-i18n="about.location">Madrid, España</span>
           </p>
           <a class="about-cta-btn" href="#habilidades">
-            Qué aporto
+            <span data-i18n="about.cta">Qué aporto</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
           </a>
         </div>
@@ -1579,8 +1614,8 @@
             Tu navegador no soporta vídeo HTML5.
           </video>
           <div class="video-card-body">
-            <p class="video-card-title">Quién soy</p>
-            <p class="video-card-desc">Una presentación personal directa y cercana</p>
+            <p class="video-card-title" data-i18n="video.pitch.title">Quién soy</p>
+            <p class="video-card-desc" data-i18n="video.pitch.desc">Una presentación personal directa y cercana</p>
           </div>
         </article>
       </div>
@@ -1592,7 +1627,7 @@
   ============================================= -->
   <section id="habilidades" aria-labelledby="habilidades-heading">
     <div class="container">
-      <h2 class="section-title reveal" id="habilidades-heading">Qué puedo aportar</h2>
+      <h2 class="section-title reveal" id="habilidades-heading" data-i18n="aporto.title">Qué puedo aportar</h2>
 
       <!-- Bloque 1: Vídeo a la izquierda y narración en 2 párrafos a la derecha -->
       <div class="aportar-block">
@@ -1603,16 +1638,16 @@
               Tu navegador no soporta vídeo HTML5.
             </video>
             <div class="video-card-body">
-              <p class="video-card-title">Habilidades y motivación en IA</p>
-              <p class="video-card-desc">Por qué me apasiona la inteligencia artificial</p>
+              <p class="video-card-title" data-i18n="video.skills.title">Habilidades y motivación en IA</p>
+              <p class="video-card-desc" data-i18n="video.skills.desc">Por qué me apasiona la inteligencia artificial</p>
             </div>
           </article>
 
           <div class="about-col-left reveal reveal-delay-1">
-            <p class="about-text">
+            <p class="about-text" data-i18n-html="aporto.p1">
               Para unir el análisis técnico con la visión de negocio, estudié en <strong>ESIC University (Madrid)</strong> el <strong>Grado en Administración de Empresas en el Ámbito Digital</strong> y el <strong>Título Superior en Data Science</strong> (en curso), formación que completé con un <strong>Certificado Profesional en Diseño de Modelos de IA</strong>. En ese recorrido me formé en programación con RStudio (nivel medio), Python y Java (nivel básico), visualización con Power BI, Tableau y Excel, analítica web con Google Search Console y SE Ranking, e inteligencia artificial generativa, Machine Learning, Deep Learning y Google Antigravity.
             </p>
-            <p class="about-text">
+            <p class="about-text" data-i18n-html="aporto.p2">
               A esa base técnica sumo habilidades como el análisis crítico, el análisis de experiencia de usuario, la resolución de problemas, la gestión de proyectos y el trabajo en equipo, comunicándome con soltura tanto en <strong>español (nativo)</strong> como en <strong>inglés (avanzado)</strong>. Gracias a esta combinación, puedo interpretar datos complejos y transformarlos en decisiones claras para equipos de negocio y producto.
             </p>
           </div>
@@ -1621,14 +1656,14 @@
 
       <!-- Bloque 2: Lista de habilidades -->
       <div class="aportar-block">
-        <h3 class="subsection-heading reveal">Lista de habilidades</h3>
+        <h3 class="subsection-heading reveal" data-i18n="skills.heading">Lista de habilidades</h3>
         <div class="skills-group reveal">
-          <p class="skills-group-title">Técnicas</p>
+          <p class="skills-group-title" data-i18n="skills.tech">Técnicas</p>
           <div class="chips" role="list">
-            <span class="chip chip-accent" role="listitem">Python <small>(básico)</small></span>
-            <span class="chip chip-accent" role="listitem">Java <small>(básico)</small></span>
-            <span class="chip chip-accent" role="listitem">RStudio <small>(medio)</small></span>
-            <span class="chip" role="listitem">IA Generativa</span>
+            <span class="chip chip-accent" role="listitem" data-i18n-html="skill.python">Python <small>(básico)</small></span>
+            <span class="chip chip-accent" role="listitem" data-i18n-html="skill.java">Java <small>(básico)</small></span>
+            <span class="chip chip-accent" role="listitem" data-i18n-html="skill.r">RStudio <small>(medio)</small></span>
+            <span class="chip" role="listitem" data-i18n="skill.genai">IA Generativa</span>
             <span class="chip" role="listitem">Machine Learning</span>
             <span class="chip" role="listitem">Deep Learning</span>
             <span class="chip" role="listitem">Google Antigravity</span>
@@ -1644,51 +1679,51 @@
         </div>
 
         <div class="skills-group reveal reveal-delay-1">
-          <p class="skills-group-title">Blandas</p>
+          <p class="skills-group-title" data-i18n="skills.soft">Blandas</p>
           <div class="chips" role="list">
-            <span class="chip" role="listitem">Análisis crítico</span>
+            <span class="chip" role="listitem" data-i18n="soft.1">Análisis crítico</span>
             <span class="chip" role="listitem">UX Research</span>
-            <span class="chip" role="listitem">Resolución de problemas</span>
-            <span class="chip" role="listitem">Trabajo en equipo</span>
-            <span class="chip" role="listitem">Gestión de proyectos</span>
-            <span class="chip" role="listitem">Flexibilidad</span>
-            <span class="chip" role="listitem">Adaptabilidad</span>
-            <span class="chip" role="listitem">Puntualidad</span>
-            <span class="chip" role="listitem">Asertividad</span>
-            <span class="chip" role="listitem">Cortesía</span>
+            <span class="chip" role="listitem" data-i18n="soft.3">Resolución de problemas</span>
+            <span class="chip" role="listitem" data-i18n="soft.4">Trabajo en equipo</span>
+            <span class="chip" role="listitem" data-i18n="soft.5">Gestión de proyectos</span>
+            <span class="chip" role="listitem" data-i18n="soft.6">Flexibilidad</span>
+            <span class="chip" role="listitem" data-i18n="soft.7">Adaptabilidad</span>
+            <span class="chip" role="listitem" data-i18n="soft.8">Puntualidad</span>
+            <span class="chip" role="listitem" data-i18n="soft.9">Asertividad</span>
+            <span class="chip" role="listitem" data-i18n="soft.10">Cortesía</span>
           </div>
         </div>
       </div>
 
       <!-- Bloque 3: Formación -->
       <div class="aportar-block">
-        <h3 class="subsection-heading reveal">Formación</h3>
+        <h3 class="subsection-heading reveal" data-i18n="edu.heading">Formación</h3>
         <div class="edu-grid">
           <article class="edu-card reveal reveal-delay-1">
             <div class="edu-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
             </div>
-            <p class="edu-degree">Grado en Administración de Empresas en el Ámbito Digital</p>
+            <p class="edu-degree" data-i18n="edu.1.degree">Grado en Administración de Empresas en el Ámbito Digital</p>
             <p class="edu-school">ESIC University · Madrid</p>
-            <span class="edu-status">Completado</span>
+            <span class="edu-status" data-i18n="edu.done">Completado</span>
           </article>
 
           <article class="edu-card reveal reveal-delay-2">
             <div class="edu-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
             </div>
-            <p class="edu-degree">Título Superior en Data Science</p>
+            <p class="edu-degree" data-i18n="edu.2.degree">Título Superior en Data Science</p>
             <p class="edu-school">ESIC University · Madrid</p>
-            <span class="edu-status">En curso</span>
+            <span class="edu-status" data-i18n="edu.ongoing">En curso</span>
           </article>
 
           <article class="edu-card reveal reveal-delay-3">
             <div class="edu-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
             </div>
-            <p class="edu-degree">Certificado Profesional en Diseño de Modelos de IA</p>
-            <p class="edu-school">Algoritmos de IA y Machine Learning</p>
-            <span class="edu-status">Completado</span>
+            <p class="edu-degree" data-i18n="edu.3.degree">Certificado Profesional en Diseño de Modelos de IA</p>
+            <p class="edu-school" data-i18n="edu.3.school">Algoritmos de IA y Machine Learning</p>
+            <span class="edu-status" data-i18n="edu.done">Completado</span>
           </article>
         </div>
       </div>
@@ -1700,35 +1735,35 @@
   ============================================= -->
   <section id="experiencia" aria-labelledby="experiencia-heading">
     <div class="container">
-      <h2 class="section-title reveal" id="experiencia-heading">Experiencia</h2>
-      <p class="section-subtitle reveal">Haz clic en «Ver más» para ver lo que hice en cada puesto.</p>
+      <h2 class="section-title reveal" id="experiencia-heading" data-i18n="exp.title">Experiencia</h2>
+      <p class="section-subtitle reveal" data-i18n="exp.subtitle">Haz clic en «Ver más» para ver lo que hice en cada puesto.</p>
 
       <div class="exp-timeline">
 
         <!-- Adform -->
         <div class="exp-row reveal">
-          <div class="exp-date-col">Abr 2026 — Presente</div>
+          <div class="exp-date-col" data-i18n="exp.1.dates">Abr 2026 — Presente</div>
           <div class="exp-dot-col" aria-hidden="true"><span class="exp-dot"></span></div>
           <article class="exp-card">
             <button class="exp-trigger" type="button" aria-expanded="false" aria-controls="exp-adform">
               <span class="exp-trigger-main">
-                <span class="exp-role">Asistente de Product Marketing</span>
+                <span class="exp-role" data-i18n="exp.1.role">Asistente de Product Marketing</span>
                 <span class="exp-company-line">
                   <span class="exp-company">Adform</span>
                   <span class="exp-sector">AdTech</span>
                 </span>
               </span>
               <span class="exp-toggle-label">
-                <span class="exp-toggle-text">Ver más</span>
+                <span class="exp-toggle-text" data-i18n="exp.more">Ver más</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </span>
             </button>
             <div class="exp-panel" id="exp-adform">
               <div class="exp-panel-inner">
                 <ul class="exp-bullets">
-                  <li><strong>Materiales de venta.</strong> Creo y adapto presentaciones comerciales y casos de estudio en PowerPoint para apoyar al equipo de ventas.</li>
-                  <li><strong>Inventario de partners publicitarios.</strong> Gestiono los espacios disponibles, la información de los socios y las oportunidades comerciales, que sirven de base para planificar ventas y campañas.</li>
-                  <li><strong>Go-to-market.</strong> Coordino con distintos equipos el seguimiento de tareas, plazos y entregables de los lanzamientos de producto.</li>
+                  <li data-i18n-html="exp.1.b1"><strong>Materiales de venta.</strong> Creo y adapto presentaciones comerciales y casos de estudio en PowerPoint para apoyar al equipo de ventas.</li>
+                  <li data-i18n-html="exp.1.b2"><strong>Inventario de partners publicitarios.</strong> Gestiono los espacios disponibles, la información de los socios y las oportunidades comerciales, que sirven de base para planificar ventas y campañas.</li>
+                  <li data-i18n-html="exp.1.b3"><strong>Go-to-market.</strong> Coordino con distintos equipos el seguimiento de tareas, plazos y entregables de los lanzamientos de producto.</li>
                 </ul>
               </div>
             </div>
@@ -1737,28 +1772,28 @@
 
         <!-- Sweet Space Museum -->
         <div class="exp-row reveal reveal-delay-1">
-          <div class="exp-date-col">Jun 2025 — Feb 2026</div>
+          <div class="exp-date-col" data-i18n="exp.2.dates">Jun 2025 — Feb 2026</div>
           <div class="exp-dot-col" aria-hidden="true"><span class="exp-dot"></span></div>
           <article class="exp-card">
             <button class="exp-trigger" type="button" aria-expanded="false" aria-controls="exp-sweet">
               <span class="exp-trigger-main">
-                <span class="exp-role">Asistente de Marketing Digital</span>
+                <span class="exp-role" data-i18n="exp.2.role">Asistente de Marketing Digital</span>
                 <span class="exp-company-line">
                   <span class="exp-company">Sweet Space Museum</span>
-                  <span class="exp-sector">Arte y entretenimiento</span>
+                  <span class="exp-sector" data-i18n="exp.2.sector">Arte y entretenimiento</span>
                 </span>
               </span>
               <span class="exp-toggle-label">
-                <span class="exp-toggle-text">Ver más</span>
+                <span class="exp-toggle-text" data-i18n="exp.more">Ver más</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </span>
             </button>
             <div class="exp-panel" id="exp-sweet">
               <div class="exp-panel-inner">
                 <ul class="exp-bullets">
-                  <li><strong>+500 perfiles analizados, +70 confirmaciones.</strong> Para el evento de Navidad del museo, analicé más de 500 perfiles de influencers por alcance, categoría de contenido y encaje con la marca, y conseguí más de 70 confirmaciones.</li>
-                  <li><strong>Campañas de Halloween y Navidad.</strong> Apoyé la planificación de ambas campañas estacionales con newsletters, notas de prensa y búsqueda de colaboradores.</li>
-                  <li><strong>Visibilidad orgánica.</strong> Diseñé la estrategia de optimización de contenidos web, con análisis de palabras clave y seguimiento de métricas en Google Search Console y SE Ranking, para mejorar el posicionamiento orgánico del museo.</li>
+                  <li data-i18n-html="exp.2.b1"><strong>+500 perfiles analizados, +70 confirmaciones.</strong> Para el evento de Navidad del museo, analicé más de 500 perfiles de influencers por alcance, categoría de contenido y encaje con la marca, y conseguí más de 70 confirmaciones.</li>
+                  <li data-i18n-html="exp.2.b2"><strong>Campañas de Halloween y Navidad.</strong> Apoyé la planificación de ambas campañas estacionales con newsletters, notas de prensa y búsqueda de colaboradores.</li>
+                  <li data-i18n-html="exp.2.b3"><strong>Visibilidad orgánica.</strong> Diseñé la estrategia de optimización de contenidos web, con análisis de palabras clave y seguimiento de métricas en Google Search Console y SE Ranking, para mejorar el posicionamiento orgánico del museo.</li>
                 </ul>
               </div>
             </div>
@@ -1767,28 +1802,28 @@
 
         <!-- Venezolano de Crédito -->
         <div class="exp-row reveal reveal-delay-2">
-          <div class="exp-date-col">Jul 2024 — Ago 2024</div>
+          <div class="exp-date-col" data-i18n="exp.3.dates">Jul 2024 — Ago 2024</div>
           <div class="exp-dot-col" aria-hidden="true"><span class="exp-dot"></span></div>
           <article class="exp-card">
             <button class="exp-trigger" type="button" aria-expanded="false" aria-controls="exp-venezolano">
               <span class="exp-trigger-main">
-                <span class="exp-role">Asistente de Marketing</span>
+                <span class="exp-role" data-i18n="exp.3.role">Asistente de Marketing</span>
                 <span class="exp-company-line">
                   <span class="exp-company">Venezolano de Crédito</span>
-                  <span class="exp-sector">Banca</span>
+                  <span class="exp-sector" data-i18n="exp.3.sector">Banca</span>
                 </span>
               </span>
               <span class="exp-toggle-label">
-                <span class="exp-toggle-text">Ver más</span>
+                <span class="exp-toggle-text" data-i18n="exp.more">Ver más</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </span>
             </button>
             <div class="exp-panel" id="exp-venezolano">
               <div class="exp-panel-inner">
                 <ul class="exp-bullets">
-                  <li><strong>Perfiles de cliente.</strong> Elaboré informes de perfil de cliente y usé Excel para analizar y visualizar los datos.</li>
-                  <li><strong>Atención en redes sociales.</strong> Apoyé la gestión de incidencias, asegurando la satisfacción de los clientes.</li>
-                  <li><strong>Web siempre al día.</strong> Revisé y actualicé los informes de la página web, alineados con la estrategia de comunicación digital.</li>
+                  <li data-i18n-html="exp.3.b1"><strong>Perfiles de cliente.</strong> Elaboré informes de perfil de cliente y usé Excel para analizar y visualizar los datos.</li>
+                  <li data-i18n-html="exp.3.b2"><strong>Atención en redes sociales.</strong> Apoyé la gestión de incidencias, asegurando la satisfacción de los clientes.</li>
+                  <li data-i18n-html="exp.3.b3"><strong>Web siempre al día.</strong> Revisé y actualicé los informes de la página web, alineados con la estrategia de comunicación digital.</li>
                 </ul>
               </div>
             </div>
@@ -1804,7 +1839,7 @@
   ============================================= -->
   <section id="proyectos" aria-labelledby="proyectos-heading">
     <div class="container">
-      <h2 class="section-title reveal" id="proyectos-heading">Proyectos</h2>
+      <h2 class="section-title reveal" id="proyectos-heading" data-i18n="proj.title">Proyectos</h2>
 
       <article class="video-card project-featured-video reveal">
         <video controls preload="metadata" aria-label="Vídeo: Proyecto destacado — El CRM de Sweet Space Museum">
@@ -1812,45 +1847,45 @@
           Tu navegador no soporta vídeo HTML5.
         </video>
         <div class="video-card-body">
-          <p class="video-card-title">Proyecto destacado</p>
-          <p class="video-card-desc">El CRM de Sweet Space Museum</p>
+          <p class="video-card-title" data-i18n="video.proj.title">Proyecto destacado</p>
+          <p class="video-card-desc" data-i18n="video.proj.desc">El CRM de Sweet Space Museum</p>
         </div>
       </article>
 
       <div class="projects-grid">
 
         <article class="project-card featured reveal reveal-delay-1">
-          <span class="project-tag">Fin de Grado</span>
-          <p class="project-title">CRM y Club de Fidelización — Sweet Space Museum</p>
+          <span class="project-tag" data-i18n="proj.1.tag">Fin de Grado</span>
+          <p class="project-title" data-i18n="proj.1.title">CRM y Club de Fidelización — Sweet Space Museum</p>
           <ul class="project-bullets">
-            <li>Diseño del plan de implementación y evaluación de un CRM y un club de fidelización para el museo.</li>
-            <li>El museo ya ha implementado el CRM, que le está permitiendo entender mejor su negocio y a quién le vende.</li>
-            <li>El programa de fidelización aún no se ha implementado por falta de presupuesto.</li>
+            <li data-i18n="proj.1.b1">Diseño del plan de implementación y evaluación de un CRM y un club de fidelización para el museo.</li>
+            <li data-i18n="proj.1.b2">El museo ya ha implementado el CRM, que le está permitiendo entender mejor su negocio y a quién le vende.</li>
+            <li data-i18n="proj.1.b3">El programa de fidelización aún no se ha implementado por falta de presupuesto.</li>
           </ul>
-          <p class="project-note">Implementación muy reciente; todavía no hay cifras de resultados disponibles.</p>
+          <p class="project-note" data-i18n="proj.1.note">Implementación muy reciente; todavía no hay cifras de resultados disponibles.</p>
         </article>
 
         <article class="project-card reveal reveal-delay-2">
-          <span class="project-tag">Competición</span>
+          <span class="project-tag" data-i18n="proj.2.tag">Competición</span>
           <p class="project-title">L'Oréal Brandstorm</p>
           <ul class="project-bullets">
-            <li>Trabajo en equipo para crear un producto innovador orientado a mejorar las ventas de productos de belleza entre hombres.</li>
+            <li data-i18n="proj.2.b1">Trabajo en equipo para crear un producto innovador orientado a mejorar las ventas de productos de belleza entre hombres.</li>
           </ul>
         </article>
 
         <article class="project-card reveal reveal-delay-3">
-          <span class="project-tag">Académico</span>
-          <p class="project-title">Asistente de voz con RAG — NovaHogar</p>
+          <span class="project-tag" data-i18n="proj.3.tag">Académico</span>
+          <p class="project-title" data-i18n="proj.3.title">Asistente de voz con RAG — NovaHogar</p>
           <ul class="project-bullets">
-            <li>Ficha de conocimiento tipo RAG y página web de un asistente conserje virtual por voz para una tienda ficticia de electrodomésticos.</li>
-            <li>Desarrollado con Google Antigravity.</li>
+            <li data-i18n="proj.3.b1">Ficha de conocimiento tipo RAG y página web de un asistente conserje virtual por voz para una tienda ficticia de electrodomésticos.</li>
+            <li data-i18n="proj.3.b2">Desarrollado con Google Antigravity.</li>
           </ul>
-          <p class="project-note">Proyecto académico; NovaHogar es una tienda ficticia, no un cliente real.</p>
+          <p class="project-note" data-i18n="proj.3.note">Proyecto académico; NovaHogar es una tienda ficticia, no un cliente real.</p>
         </article>
 
       </div>
 
-      <div class="other-projects reveal">
+      <div class="other-projects reveal" data-i18n-html="proj.other">
         <strong>Otros proyectos:</strong> Proyecto de Aprendizaje y Servicio — plan de comunicación y marca en redes sociales para la <strong>Fundación Raíces</strong>. &middot; <strong>"Vendo X Ti"</strong> — concepto y branding de un servicio de venta en consignación de artículos de segunda mano a través de Vinted y Wallapop.
       </div>
     </div>
@@ -1864,14 +1899,14 @@
 ============================================= -->
 <button class="chat-fab" id="chat-fab" type="button" aria-label="Abrir asistente virtual" aria-expanded="false" aria-controls="chat-popup">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-  Pregúntame
+  <span data-i18n="chat.fab">Pregúntame</span>
 </button>
 
 <aside class="chat-popup" id="chat-popup" role="dialog" aria-label="Asistente virtual de Mariela" aria-modal="false">
   <div class="chat-popup-header">
     <span class="chat-popup-title">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      Pregúntame lo que quieras
+      <span data-i18n="chat.title">Pregúntame lo que quieras</span>
     </span>
     <button class="chat-close-btn" id="chat-close-btn" type="button" aria-label="Cerrar chat">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -1889,7 +1924,7 @@
     >
       <span style="display:flex;align-items:center;gap:.45rem;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-        API Key de Gemini
+        <span data-i18n="chat.apikey">API Key de Gemini</span>
       </span>
       <span class="api-panel-status" id="key-status-label">
         <span class="status-dot missing" id="key-status-dot" aria-hidden="true"></span>
@@ -1901,7 +1936,7 @@
     <div class="api-panel-body" id="api-body" role="group" aria-label="Formulario de API Key">
       <p class="api-panel-privacy">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        Tu clave se guarda solo en este navegador y nunca se envía a ningún servidor mío.
+        <span data-i18n="chat.privacy">Tu clave se guarda solo en este navegador y nunca se envía a ningún servidor mío.</span>
       </p>
       <div class="api-key-row">
         <input
@@ -1912,10 +1947,10 @@
           aria-label="Introduce tu API Key de Gemini"
           maxlength="200"
         />
-        <button class="btn btn-primary btn-sm" id="btn-save-key" type="button" aria-label="Guardar API Key">
+        <button class="btn btn-primary btn-sm" id="btn-save-key" type="button" aria-label="Guardar API Key" data-i18n="chat.save">
           Guardar
         </button>
-        <button class="btn btn-danger btn-sm" id="btn-clear-key" type="button" aria-label="Borrar API Key guardada">
+        <button class="btn btn-danger btn-sm" id="btn-clear-key" type="button" aria-label="Borrar API Key guardada" data-i18n="chat.clear">
           Borrar
         </button>
       </div>
@@ -1932,6 +1967,7 @@
           id="chat-input"
           rows="1"
           placeholder="Escribe tu pregunta…"
+          data-i18n-placeholder="chat.placeholder"
           aria-label="Escribe tu pregunta aquí"
           maxlength="2000"
         ></textarea>
@@ -1947,13 +1983,13 @@
       </div>
 
       <div class="suggestions" role="group" aria-label="Preguntas sugeridas">
-        <button class="suggestion-btn" type="button" data-question="¿Qué experiencia tienes en programación e IA?">
+        <button class="suggestion-btn" type="button" data-i18n="chat.s1" data-i18n-q="chat.s1.q" data-question="¿Qué experiencia tienes en programación e IA?">
           ¿Qué experiencia tienes en programación e IA?
         </button>
-        <button class="suggestion-btn" type="button" data-question="Explícame brevemente el proyecto más difícil en el que has trabajado.">
+        <button class="suggestion-btn" type="button" data-i18n="chat.s2" data-i18n-q="chat.s2.q" data-question="Explícame brevemente el proyecto más difícil en el que has trabajado.">
           Explícame el proyecto más difícil
         </button>
-        <button class="suggestion-btn" type="button" data-question="¿Cuál es tu disponibilidad actual para incorporarte a un equipo?">
+        <button class="suggestion-btn" type="button" data-i18n="chat.s3" data-i18n-q="chat.s3.q" data-question="¿Cuál es tu disponibilidad actual para incorporarte a un equipo?">
           ¿Cuál es tu disponibilidad?
         </button>
       </div>
@@ -1979,7 +2015,7 @@
       rel="noopener noreferrer"
     >LinkedIn</a>
   </p>
-  <p style="margin-top:.35rem;font-size:.78rem;opacity:.8;">Hecho con ❤️ y Google Gemini</p>
+  <p style="margin-top:.35rem;font-size:.78rem;opacity:.8;" data-i18n="footer.made">Hecho con ❤️ y Google Gemini</p>
 </footer>
 
 <!-- =============================================
@@ -2052,12 +2088,277 @@
       const panelId  = btn.getAttribute('aria-controls');
       const panel    = document.getElementById(panelId);
       const label    = btn.querySelector('.exp-toggle-text');
+      const lang     = window.__mrmLang || 'es';
 
       btn.setAttribute('aria-expanded', String(!expanded));
       if (panel) panel.classList.toggle('open', !expanded);
-      if (label) label.textContent = !expanded ? 'Ver menos' : 'Ver más';
+      if (label) {
+        label.textContent = !expanded
+          ? (lang === 'en' ? 'See less' : 'Ver menos')
+          : (lang === 'en' ? 'See more' : 'Ver más');
+      }
     });
   });
+
+  /* ------ Language Switcher (ES / EN) ------ */
+  const LANG_KEY = 'mrm_lang';
+  const I18N = {
+    es: {
+      'nav.about': 'Sobre mí',
+      'nav.aporto': 'Qué aporto',
+      'nav.exp': 'Experiencia',
+      'nav.proj': 'Proyectos',
+      'nav.chat': 'Chat IA',
+      'intro.question': '¿Buscas a alguien que convierta datos desordenados en decisiones claras?',
+      'hero.greeting': '¡Hola, soy <span>Mariela</span>!',
+      'about.text': 'Mi camino empezó en los datos y me llevó hasta las decisiones de negocio. Con una base en Data Science, sumé Digital Business para entender no solo qué dicen los números, sino qué hacer con ellos. Esa mezcla me ha llevado a Product Marketing en una empresa de AdTech y a diseñar una estrategia de CRM para Sweet Space Museum, que hoy les ayuda a entender mejor a quién le venden. Quiero seguir recorriendo ese camino en roles de análisis e insights, donde los datos se convierten en historias que mueven a las organizaciones.',
+      'about.location': 'Madrid, España',
+      'about.cta': 'Qué aporto',
+      'video.pitch.title': 'Quién soy',
+      'video.pitch.desc': 'Una presentación personal directa y cercana',
+      'aporto.title': 'Qué puedo aportar',
+      'video.skills.title': 'Habilidades y motivación en IA',
+      'video.skills.desc': 'Por qué me apasiona la inteligencia artificial',
+      'aporto.p1': 'Para unir el análisis técnico con la visión de negocio, estudié en <strong>ESIC University (Madrid)</strong> el <strong>Grado en Administración de Empresas en el Ámbito Digital</strong> y el <strong>Título Superior en Data Science</strong> (en curso), formación que completé con un <strong>Certificado Profesional en Diseño de Modelos de IA</strong>. En ese recorrido me formé en programación con RStudio (nivel medio), Python y Java (nivel básico), visualización con Power BI, Tableau y Excel, analítica web con Google Search Console y SE Ranking, e inteligencia artificial generativa, Machine Learning, Deep Learning y Google Antigravity.',
+      'aporto.p2': 'A esa base técnica sumo habilidades como el análisis crítico, el análisis de experiencia de usuario, la resolución de problemas, la gestión de proyectos y el trabajo en equipo, comunicándome con soltura tanto en <strong>español (nativo)</strong> como en <strong>inglés (avanzado)</strong>. Gracias a esta combinación, puedo interpretar datos complejos y transformarlos en decisiones claras para equipos de negocio y producto.',
+      'skills.heading': 'Lista de habilidades',
+      'skills.tech': 'Técnicas',
+      'skills.soft': 'Blandas',
+      'skill.python': 'Python <small>(básico)</small>',
+      'skill.java': 'Java <small>(básico)</small>',
+      'skill.r': 'RStudio <small>(medio)</small>',
+      'skill.genai': 'IA Generativa',
+      'soft.1': 'Análisis crítico',
+      'soft.3': 'Resolución de problemas',
+      'soft.4': 'Trabajo en equipo',
+      'soft.5': 'Gestión de proyectos',
+      'soft.6': 'Flexibilidad',
+      'soft.7': 'Adaptabilidad',
+      'soft.8': 'Puntualidad',
+      'soft.9': 'Asertividad',
+      'soft.10': 'Cortesía',
+      'edu.heading': 'Formación',
+      'edu.1.degree': 'Grado en Administración de Empresas en el Ámbito Digital',
+      'edu.2.degree': 'Título Superior en Data Science',
+      'edu.3.degree': 'Certificado Profesional en Diseño de Modelos de IA',
+      'edu.3.school': 'Algoritmos de IA y Machine Learning',
+      'edu.done': 'Completado',
+      'edu.ongoing': 'En curso',
+      'exp.title': 'Experiencia',
+      'exp.subtitle': 'Haz clic en «Ver más» para ver lo que hice en cada puesto.',
+      'exp.more': 'Ver más',
+      'exp.1.dates': 'Abr 2026 — Presente',
+      'exp.1.role': 'Asistente de Product Marketing',
+      'exp.1.b1': '<strong>Materiales de venta.</strong> Creo y adapto presentaciones comerciales y casos de estudio en PowerPoint para apoyar al equipo de ventas.',
+      'exp.1.b2': '<strong>Inventario de partners publicitarios.</strong> Gestiono los espacios disponibles, la información de los socios y las oportunidades comerciales, que sirven de base para planificar ventas y campañas.',
+      'exp.1.b3': '<strong>Go-to-market.</strong> Coordino con distintos equipos el seguimiento de tareas, plazos y entregables de los lanzamientos de producto.',
+      'exp.2.dates': 'Jun 2025 — Feb 2026',
+      'exp.2.role': 'Asistente de Marketing Digital',
+      'exp.2.sector': 'Arte y entretenimiento',
+      'exp.2.b1': '<strong>+500 perfiles analizados, +70 confirmaciones.</strong> Para el evento de Navidad del museo, analicé más de 500 perfiles de influencers por alcance, categoría de contenido y encaje con la marca, y conseguí más de 70 confirmaciones.',
+      'exp.2.b2': '<strong>Campañas de Halloween y Navidad.</strong> Apoyé la planificación de ambas campañas estacionales con newsletters, notas de prensa y búsqueda de colaboradores.',
+      'exp.2.b3': '<strong>Visibilidad orgánica.</strong> Diseñé la estrategia de optimización de contenidos web, con análisis de palabras clave y seguimiento de métricas en Google Search Console y SE Ranking, para mejorar el posicionamiento orgánico del museo.',
+      'exp.3.dates': 'Jul 2024 — Ago 2024',
+      'exp.3.role': 'Asistente de Marketing',
+      'exp.3.sector': 'Banca',
+      'exp.3.b1': '<strong>Perfiles de cliente.</strong> Elaboré informes de perfil de cliente y usé Excel para analizar y visualizar los datos.',
+      'exp.3.b2': '<strong>Atención en redes sociales.</strong> Apoyé la gestión de incidencias, asegurando la satisfacción de los clientes.',
+      'exp.3.b3': '<strong>Web siempre al día.</strong> Revisé y actualicé los informes de la página web, alineados con la estrategia de comunicación digital.',
+      'proj.title': 'Proyectos',
+      'video.proj.title': 'Proyecto destacado',
+      'video.proj.desc': 'El CRM de Sweet Space Museum',
+      'proj.1.tag': 'Fin de Grado',
+      'proj.1.title': 'CRM y Club de Fidelización — Sweet Space Museum',
+      'proj.1.b1': 'Diseño del plan de implementación y evaluación de un CRM y un club de fidelización para el museo.',
+      'proj.1.b2': 'El museo ya ha implementado el CRM, que le está permitiendo entender mejor su negocio y a quién le vende.',
+      'proj.1.b3': 'El programa de fidelización aún no se ha implementado por falta de presupuesto.',
+      'proj.1.note': 'Implementación muy reciente; todavía no hay cifras de resultados disponibles.',
+      'proj.2.tag': 'Competición',
+      'proj.2.b1': 'Trabajo en equipo para crear un producto innovador orientado a mejorar las ventas de productos de belleza entre hombres.',
+      'proj.3.tag': 'Académico',
+      'proj.3.title': 'Asistente de voz con RAG — NovaHogar',
+      'proj.3.b1': 'Ficha de conocimiento tipo RAG y página web de un asistente conserje virtual por voz para una tienda ficticia de electrodomésticos.',
+      'proj.3.b2': 'Desarrollado con Google Antigravity.',
+      'proj.3.note': 'Proyecto académico; NovaHogar es una tienda ficticia, no un cliente real.',
+      'proj.other': '<strong>Otros proyectos:</strong> Proyecto de Aprendizaje y Servicio — plan de comunicación y marca en redes sociales para la <strong>Fundación Raíces</strong>. &middot; <strong>"Vendo X Ti"</strong> — concepto y branding de un servicio de venta en consignación de artículos de segunda mano a través de Vinted y Wallapop.',
+      'chat.fab': 'Pregúntame',
+      'chat.title': 'Pregúntame lo que quieras',
+      'chat.apikey': 'API Key de Gemini',
+      'chat.privacy': 'Tu clave se guarda solo en este navegador y nunca se envía a ningún servidor mío.',
+      'chat.save': 'Guardar',
+      'chat.clear': 'Borrar',
+      'chat.placeholder': 'Escribe tu pregunta…',
+      'chat.s1': '¿Qué experiencia tienes en programación e IA?',
+      'chat.s1.q': '¿Qué experiencia tienes en programación e IA?',
+      'chat.s2': 'Explícame el proyecto más difícil',
+      'chat.s2.q': 'Explícame brevemente el proyecto más difícil en el que has trabajado.',
+      'chat.s3': '¿Cuál es tu disponibilidad?',
+      'chat.s3.q': '¿Cuál es tu disponibilidad actual para incorporarte a un equipo?',
+      'footer.made': 'Hecho con ❤️ y Google Gemini'
+    },
+    en: {
+      'nav.about': 'About me',
+      'nav.aporto': 'What I bring',
+      'nav.exp': 'Experience',
+      'nav.proj': 'Projects',
+      'nav.chat': 'AI Chat',
+      'intro.question': 'Looking for someone who turns messy data into clear decisions?',
+      'hero.greeting': 'Hi, I\'m <span>Mariela</span>!',
+      'about.text': 'My journey started in data and led me to business decisions. Building on a Data Science foundation, I added Digital Business to understand not only what the numbers say, but what to do with them. That combination has taken me into Product Marketing at an AdTech company and into designing a CRM strategy for Sweet Space Museum, which now helps them better understand who they sell to. I want to continue on this path in analytics and insights roles, where data turns into stories that move organizations forward.',
+      'about.location': 'Madrid, Spain',
+      'about.cta': 'What I bring',
+      'video.pitch.title': 'Who I am',
+      'video.pitch.desc': 'A direct and personal introduction',
+      'aporto.title': 'What I bring',
+      'video.skills.title': 'Skills and AI motivation',
+      'video.skills.desc': 'Why I am passionate about artificial intelligence',
+      'aporto.p1': 'To connect technical analysis with business vision, I studied a <strong>Bachelor\'s in Digital Business</strong> and a <strong>Higher Diploma in Data Science</strong> (ongoing) at <strong>ESIC University (Madrid)</strong>, complemented by a <strong>Professional Certificate in AI Model Design</strong>. Along the way, I trained in programming with RStudio (intermediate), Python and Java (basic), data visualization with Power BI, Tableau and Excel, web analytics with Google Search Console and SE Ranking, as well as generative AI, Machine Learning, Deep Learning and Google Antigravity.',
+      'aporto.p2': 'Alongside this technical foundation, I bring critical thinking, UX analysis, problem-solving, project management and teamwork, communicating fluently in both <strong>Spanish (native)</strong> and <strong>English (advanced)</strong>. This combination allows me to interpret complex data and turn it into clear decisions for business and product teams.',
+      'skills.heading': 'Skills list',
+      'skills.tech': 'Technical',
+      'skills.soft': 'Soft skills',
+      'skill.python': 'Python <small>(basic)</small>',
+      'skill.java': 'Java <small>(basic)</small>',
+      'skill.r': 'RStudio <small>(intermediate)</small>',
+      'skill.genai': 'Generative AI',
+      'soft.1': 'Critical thinking',
+      'soft.3': 'Problem solving',
+      'soft.4': 'Teamwork',
+      'soft.5': 'Project management',
+      'soft.6': 'Flexibility',
+      'soft.7': 'Adaptability',
+      'soft.8': 'Punctuality',
+      'soft.9': 'Assertiveness',
+      'soft.10': 'Courtesy',
+      'edu.heading': 'Education',
+      'edu.1.degree': 'Bachelor\'s Degree in Digital Business',
+      'edu.2.degree': 'Higher Diploma in Data Science',
+      'edu.3.degree': 'Professional Certificate in AI Model Design',
+      'edu.3.school': 'AI & Machine Learning Algorithms',
+      'edu.done': 'Completed',
+      'edu.ongoing': 'In progress',
+      'exp.title': 'Experience',
+      'exp.subtitle': 'Click "See more" to view what I did in each role.',
+      'exp.more': 'See more',
+      'exp.1.dates': 'Apr 2026 — Present',
+      'exp.1.role': 'Product Marketing Intern',
+      'exp.1.b1': '<strong>Sales materials.</strong> I create and adapt commercial presentations and case studies in PowerPoint to support the sales team.',
+      'exp.1.b2': '<strong>Ad partner inventory.</strong> I manage available ad spaces, partner information and commercial opportunities as a basis for sales and campaign planning.',
+      'exp.1.b3': '<strong>Go-to-market.</strong> I coordinate with cross-functional teams to track tasks, deadlines and deliverables for product launches.',
+      'exp.2.dates': 'Jun 2025 — Feb 2026',
+      'exp.2.role': 'Digital Marketing Intern',
+      'exp.2.sector': 'Art & entertainment',
+      'exp.2.b1': '<strong>500+ profiles analyzed, 70+ confirmations.</strong> For the museum\'s Christmas event, I analyzed over 500 influencer profiles by reach, content category and brand fit, securing 70+ confirmations.',
+      'exp.2.b2': '<strong>Halloween & Christmas campaigns.</strong> Supported planning for both seasonal campaigns with newsletters, press releases and partner outreach.',
+      'exp.2.b3': '<strong>Organic visibility.</strong> Designed the web content optimization strategy using keyword analysis and metrics tracking in Google Search Console and SE Ranking to improve organic search visibility.',
+      'exp.3.dates': 'Jul 2024 — Aug 2024',
+      'exp.3.role': 'Marketing Intern',
+      'exp.3.sector': 'Banking',
+      'exp.3.b1': '<strong>Customer profiles.</strong> Built customer profile reports using Excel to analyze and visualize data.',
+      'exp.3.b2': '<strong>Social media support.</strong> Assisted with handling customer inquiries on social media to ensure client satisfaction.',
+      'exp.3.b3': '<strong>Website updates.</strong> Reviewed and updated reports on the website in alignment with the digital communication strategy.',
+      'proj.title': 'Projects',
+      'video.proj.title': 'Featured project',
+      'video.proj.desc': 'Sweet Space Museum CRM',
+      'proj.1.tag': 'Final Degree Project',
+      'proj.1.title': 'CRM & Loyalty Club — Sweet Space Museum',
+      'proj.1.b1': 'Designed the implementation and evaluation plan for a CRM and loyalty club for the museum.',
+      'proj.1.b2': 'The museum has already implemented the CRM, helping them better understand their business and who they sell to.',
+      'proj.1.b3': 'The loyalty program has not been implemented yet due to budget constraints.',
+      'proj.1.note': 'Very recent implementation; no results figures are available yet.',
+      'proj.2.tag': 'Competition',
+      'proj.2.b1': 'Teamwork to create an innovative product aimed at improving beauty product sales among men.',
+      'proj.3.tag': 'Academic',
+      'proj.3.title': 'Voice Assistant with RAG — NovaHogar',
+      'proj.3.b1': 'RAG knowledge base and website for a virtual voice concierge assistant for a fictional home-appliance store.',
+      'proj.3.b2': 'Built with Google Antigravity.',
+      'proj.3.note': 'Academic project; NovaHogar is a fictional store, not a real client.',
+      'proj.other': '<strong>Other projects:</strong> Service-Learning Project — social media communication and branding plan for <strong>Fundación Raíces</strong>. &middot; <strong>"Vendo X Ti"</strong> — concept and branding for a secondhand consignment service via Vinted and Wallapop.',
+      'chat.fab': 'Ask me',
+      'chat.title': 'Ask me anything',
+      'chat.apikey': 'Gemini API Key',
+      'chat.privacy': 'Your key is stored only in this browser and is never sent to any server of mine.',
+      'chat.save': 'Save',
+      'chat.clear': 'Clear',
+      'chat.placeholder': 'Type your question…',
+      'chat.s1': 'What is your experience in programming & AI?',
+      'chat.s1.q': 'What is your experience in programming and AI?',
+      'chat.s2': 'Tell me about your hardest project',
+      'chat.s2.q': 'Briefly explain the most challenging project you have worked on.',
+      'chat.s3': 'What is your availability?',
+      'chat.s3.q': 'What is your current availability to join a team?',
+      'footer.made': 'Made with ❤️ and Google Gemini'
+    }
+  };
+
+  function loadLang() {
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      return saved === 'en' ? 'en' : 'es';
+    } catch { return 'es'; }
+  }
+
+  function saveLang(lang) {
+    try { localStorage.setItem(LANG_KEY, lang); }
+    catch { /* storage unavailable */ }
+  }
+
+  function applyLanguage(lang) {
+    const dict = I18N[lang] || I18N.es;
+    window.__mrmLang = lang;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+    });
+
+    document.querySelectorAll('[data-i18n-q]').forEach(el => {
+      const key = el.getAttribute('data-i18n-q');
+      if (dict[key] !== undefined) el.setAttribute('data-question', dict[key]);
+    });
+
+    // Keep open accordion labels accurate
+    document.querySelectorAll('.exp-trigger').forEach(btn => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      const label = btn.querySelector('.exp-toggle-text');
+      if (label) {
+        label.textContent = expanded
+          ? (lang === 'en' ? 'See less' : 'Ver menos')
+          : (lang === 'en' ? 'See more' : 'Ver más');
+      }
+    });
+
+    // Update toggle buttons
+    document.querySelectorAll('.lang-toggle').forEach(btn => {
+      btn.setAttribute('aria-label', lang === 'es' ? 'Switch language to English' : 'Cambiar idioma a español');
+      btn.querySelectorAll('[data-lang-opt]').forEach(opt => {
+        opt.classList.toggle('active', opt.getAttribute('data-lang-opt') === lang);
+      });
+    });
+
+    saveLang(lang);
+    window.dispatchEvent(new CustomEvent('languagechange', { detail: { lang } }));
+  }
+
+  document.querySelectorAll('#lang-toggle, #lang-toggle-mobile').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = (window.__mrmLang || 'es') === 'es' ? 'en' : 'es';
+      applyLanguage(next);
+    });
+  });
+
+  applyLanguage(loadLang());
 
   /* ------ Chat popup open/close ------ */
   const chatFab      = document.getElementById('chat-fab');
@@ -2253,12 +2554,13 @@ PERFIL: ${PERFIL}`;
 
   function updateKeyStatus() {
     const k = loadKey();
+    const en = (window.__mrmLang || 'es') === 'en';
     if (k) {
       keyStatusDot.className = 'status-dot ok';
-      keyStatusTxt.textContent = 'Clave guardada';
+      keyStatusTxt.textContent = en ? 'Key saved' : 'Clave guardada';
     } else {
       keyStatusDot.className = 'status-dot missing';
-      keyStatusTxt.textContent = 'Sin clave';
+      keyStatusTxt.textContent = en ? 'No key' : 'Sin clave';
     }
     updateSendBtn();
   }
@@ -2459,16 +2761,17 @@ PERFIL: ${PERFIL}`;
       if (!res.ok) {
         history.pop();
         const status = res.status;
+        const en = (window.__mrmLang || 'es') === 'en';
         if (status === 400 || status === 403) {
-          appendError('La API Key no es válida. Revísala en el panel de configuración.');
+          appendError(en ? 'Invalid API Key. Please check it in the settings panel.' : 'La API Key no es válida. Revísala en el panel de configuración.');
         } else if (status === 404) {
-          appendError('Error 404: modelo no encontrado. Asegúrate de que tu API Key es de Google AI Studio (aistudio.google.com/apikey) y no de Google Cloud. Las claves de Cloud usan un endpoint distinto y no funcionan aquí.');
+          appendError(en ? 'Error 404: model not found. Make sure your API Key is from Google AI Studio (aistudio.google.com/apikey), not Google Cloud.' : 'Error 404: modelo no encontrado. Asegúrate de que tu API Key es de Google AI Studio (aistudio.google.com/apikey) y no de Google Cloud. Las claves de Cloud usan un endpoint distinto y no funcionan aquí.');
         } else if (status === 429) {
-          appendError('Se ha agotado la cuota gratuita de la clave. Prueba de nuevo en unos minutos.');
+          appendError(en ? 'Free quota exhausted for this key. Please try again in a few minutes.' : 'Se ha agotado la cuota gratuita de la clave. Prueba de nuevo en unos minutos.');
         } else if (status >= 500) {
-          appendError('El servicio de Gemini no responde ahora mismo. Inténtalo de nuevo.');
+          appendError(en ? 'Gemini service is not responding right now. Please try again.' : 'El servicio de Gemini no responde ahora mismo. Inténtalo de nuevo.');
         } else {
-          appendError('Error inesperado (' + status + '). Inténtalo de nuevo.');
+          appendError((en ? 'Unexpected error (' : 'Error inesperado (') + status + (en ? '). Please try again.' : '). Inténtalo de nuevo.'));
         }
         return;
       }
@@ -2478,7 +2781,8 @@ PERFIL: ${PERFIL}`;
 
       if (!candidate || !candidate.content?.parts?.[0]?.text) {
         history.pop();
-        appendError('No he podido generar una respuesta. Reformula la pregunta.');
+        const en = (window.__mrmLang || 'es') === 'en';
+        appendError(en ? 'Could not generate a response. Please rephrase your question.' : 'No he podido generar una respuesta. Reformula la pregunta.');
         return;
       }
 
@@ -2489,10 +2793,11 @@ PERFIL: ${PERFIL}`;
     } catch (err) {
       hideTyping();
       history.pop();
+      const en = (window.__mrmLang || 'es') === 'en';
       if (err instanceof TypeError && err.message.toLowerCase().includes('fetch')) {
-        appendError('No hay conexión. Comprueba tu internet.');
+        appendError(en ? 'No connection. Please check your internet.' : 'No hay conexión. Comprueba tu internet.');
       } else {
-        appendError('No hay conexión. Comprueba tu internet.');
+        appendError(en ? 'No connection. Please check your internet.' : 'No hay conexión. Comprueba tu internet.');
       }
     } finally {
       isRequesting = false;
@@ -2535,15 +2840,29 @@ PERFIL: ${PERFIL}`;
   /* ------------------------------------------
      INIT
   ------------------------------------------ */
+  function renderWelcome() {
+    const en = (window.__mrmLang || 'es') === 'en';
+    messagesEl.innerHTML = '';
+    appendMessage('assistant', renderModelText(
+      en
+        ? 'Hi! 👋 I\'m **Mariela Rivero Montiel**\'s virtual assistant.\n\n' +
+          'I can tell you about her background, projects, skills, or availability. ' +
+          'What would you like to know?\n\n' +
+          '_Remember to enter your Gemini API Key in the settings panel to get started._'
+        : '¡Hola! 👋 Soy el asistente virtual de **Mariela Rivero Montiel**.\n\n' +
+          'Puedo contarte sobre su trayectoria, proyectos, habilidades o disponibilidad. ' +
+          '¿Qué te gustaría saber?\n\n' +
+          '_Recuerda introducir tu API Key de Gemini en el panel de configuración para empezar._'
+    ));
+  }
+
   function init() {
     updateKeyStatus();
-
-    appendMessage('assistant', renderModelText(
-      '¡Hola! 👋 Soy el asistente virtual de **Mariela Rivero Montiel**.\n\n' +
-      'Puedo contarte sobre su trayectoria, proyectos, habilidades o disponibilidad. ' +
-      '¿Qué te gustaría saber?\n\n' +
-      '_Recuerda introducir tu API Key de Gemini en el panel de configuración para empezar._'
-    ));
+    renderWelcome();
+    window.addEventListener('languagechange', () => {
+      updateKeyStatus();
+      if (history.length === 0) renderWelcome();
+    });
   }
 
   init();
