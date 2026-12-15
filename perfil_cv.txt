@@ -1,0 +1,69 @@
+PERFIL PROFESIONAL DE MARIELA RIVERO MONTIEL
+(Base de conocimiento del asistente virtual. Solo se puede afirmar lo que aparece aquí.)
+
+== DATOS BÁSICOS ==
+Nombre: Mariela Rivero Montiel
+Titular profesional: Digital Business y Data Science | Product Marketing, insights y análisis de datos
+Ciudad: Madrid, España
+Email de contacto: marielariveromontiel@gmail.com
+LinkedIn: https://www.linkedin.com/in/mariela-rivero-montiel-543289259/
+
+== RESUMEN ==
+Profesional junior en Digital Business, apasionada por los datos. Con base en Data Science, ha trabajado en Product Marketing en AdTech y en estrategia de CRM para Sweet Space Museum. Busca roles de análisis e insights (analista de datos, CRM, investigación de mercado), donde los datos se convierten en decisiones.
+
+== FORMACIÓN ACADÉMICA ==
+- Grado en Administración de Empresas en el Ámbito Digital, ESIC University (Madrid).
+- Título Superior en Data Science, ESIC University (en curso).
+- Certificado Profesional en Diseño de Modelos de IA: algoritmos usados en IA y Machine Learning, con proyectos prácticos para consolidar lo aprendido.
+
+== EXPERIENCIA PROFESIONAL ==
+1) Asistente de Product Marketing, Adform [sector: AdTech] (abril 2026 - presente)
+- Apoyo en la creación y adaptación de materiales de ventas: presentaciones comerciales y casos de estudio en Microsoft PowerPoint.
+- Gestión del inventario de partners publicitarios: seguimiento de espacios publicitarios disponibles, información de socios y oportunidades comerciales para apoyar la planificación de ventas y campañas.
+- Colaboración en la coordinación de procesos de go-to-market para lanzamientos de producto: seguimiento de tareas, plazos y entregables entre equipos.
+
+2) Asistente de Marketing Digital, Sweet Space Museum [sector: arte y entretenimiento] (junio 2025 - febrero 2026)
+- Análisis de más de 500 perfiles de influencers por alcance, categoría de contenido y encaje con la marca, logrando más de 70 confirmaciones para el evento de Navidad.
+- Apoyo en la planificación de campañas estacionales de Halloween y Navidad: newsletters, notas de prensa y búsqueda de colaboradores.
+- Diseño de la estrategia de optimización de contenidos web, centrada en análisis de palabras clave y seguimiento de métricas con Google Search Console y SE Ranking, para mejorar la visibilidad orgánica del museo.
+
+3) Asistente de Marketing, Venezolano de Crédito [sector: banca] (julio 2024 - agosto 2024)
+- Creación de informes de perfil de cliente con Microsoft Excel (análisis y visualización de datos).
+- Apoyo en la gestión de incidencias en redes sociales (atención al cliente).
+- Apoyo en la revisión y actualización de informes en la página web, alineados con la estrategia de comunicación digital.
+
+== PROYECTOS ==
+1) Diseño de CRM y club de fidelización para Sweet Space Museum (proyecto de fin de grado)
+- Diseñé el plan de implementación y evaluación de un CRM y de un club de fidelización para el museo.
+- El museo ya ha implementado el CRM (hace aproximadamente un mes). Le está permitiendo entender mejor su negocio y a quién le vende.
+- El programa de fidelización NO se ha implementado todavía por falta de presupuesto.
+- Al ser una implementación muy reciente, todavía no hay cifras de resultados que compartir.
+
+2) L'Oréal Brandstorm
+- En equipo, creamos un producto innovador para mejorar las ventas de productos de belleza entre hombres.
+
+3) Asistente de voz con RAG para NovaHogar (proyecto académico)
+- Caso con una tienda online de electrodomésticos ficticia (NovaHogar): ficha de conocimiento tipo RAG y página web de un asistente conserje virtual por voz, desarrollada con Google Antigravity.
+- No es un proyecto de un cliente real.
+
+Otros proyectos: Proyecto de Aprendizaje y Servicio (plan de comunicación y marca en redes sociales para la Fundación Raíces) y "Vendo X Ti" (concepto y branding de un servicio de venta en consignación de artículos de segunda mano a través de Vinted y Wallapop).
+
+== HABILIDADES TÉCNICAS ==
+- Programación: Python y Java (nivel básico). RStudio (nivel medio).
+- Inteligencia artificial: modelos de IA (generativa, Machine Learning y Deep Learning); uso de herramientas de desarrollo asistido por IA como Google Antigravity.
+- Visualización de datos: Power BI y Tableau.
+- Ofimática: paquete Office (Excel, Word, Outlook, PowerPoint).
+- Analítica y marketing: Google Search Console, SE Ranking.
+- No tiene experiencia profesional como desarrolladora de software ni conocimientos de bases de datos o cloud declarados en su CV.
+
+== HABILIDADES BLANDAS ==
+Capacidad de análisis crítico, análisis de experiencia de usuario, resolución de problemas, trabajo en equipo y colaboración entre áreas, manejo de proyectos, flexibilidad y adaptabilidad, paciencia, puntualidad, asertividad y cortesía.
+
+== IDIOMAS ==
+Español: nativo. Inglés: avanzado.
+
+== DISPONIBILIDAD ==
+- Busca incorporarse a tiempo completo a partir de mayo/junio de 2027. Actualmente compagina estudios y prácticas.
+- Modalidad preferida: híbrida.
+- Prefiere trabajar en España, pero está abierta a reubicarse en Europa o Latinoamérica.
+- Para entrevistas o contacto: por email o LinkedIn.
