@@ -6,7 +6,8 @@ Página web personal con asistente de IA integrado (Google Gemini). Un único ar
 
 ```
 mariela-cv/
-├── index.html          ← toda la web (HTML + CSS + JS)
+├── index.html          ← toda la web (HTML + CSS + JS), versión 2
+├── index-v1.html       ← versión 1 (archivada)
 └── videos/             ← coloca aquí tus vídeos
     ├── pitch.mp4
     ├── proyecto.mp4

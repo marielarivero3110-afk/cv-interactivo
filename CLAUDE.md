@@ -5,10 +5,10 @@ Web personal para buscar trabajo: HTML + CSS + JavaScript vanilla, **sin framewo
 
 | Archivo | Qué es | Estado |
 |---|---|---|
-| `index.html` | **Versión 1**: web de una sola página con scroll (la que está publicada y entregada en el curso). | Estable. No tocar salvo que ella lo pida. |
-| `index-v2.html` | **Versión 2**: web multipágina con rutas `#/…`, basada en la plantilla «Prompt · CV interactivo». | **En la que se trabaja ahora.** |
+| `index.html` | **Versión 2**: web multipágina con rutas `#/…`, basada en la plantilla «Prompt · CV interactivo» y en las correcciones del profesor. | **En la que se trabaja ahora.** Es la que abre el enlace principal. |
+| `index-v1.html` | **Versión 1**: web de una sola página con scroll (la entregada en el curso; ya corregida). | Archivada. No tocar salvo que ella lo pida. |
 
-- Publicada en GitHub Pages: `https://marielarivero3110-afk.github.io/cv-interactivo/` (v1) y `…/cv-interactivo/index-v2.html` (v2).
+- Publicada en GitHub Pages: `https://marielarivero3110-afk.github.io/cv-interactivo/` (v2, es el enlace entregado en clase) y `…/cv-interactivo/index-v1.html` (v1). Hasta el 15-12-2026 la v2 se llamaba `index-v2.html`.
 - Repositorio: `marielarivero3110-afk/cv-interactivo` (público), rama `main`, raíz. Despliegue: `git push` a `main` y en ~1 minuto se actualiza; recargar con Cmd+Shift+R.
 - Idioma: español por defecto, con selector ES/EN. Tono: cercano y profesional.
 - Ella no es programadora: explicarle los pasos en español, con frases cortas, y decirle siempre qué archivo tiene que subir.
@@ -16,8 +16,8 @@ Web personal para buscar trabajo: HTML + CSS + JavaScript vanilla, **sin framewo
 ## Archivos del repositorio
 ```
 cv-interactivo/
-├── index.html              (v1)
-├── index-v2.html           (v2)
+├── index.html              (v2)
+├── index-v1.html           (v1, archivada)
 ├── .nojekyll               (vacío; hace que GitHub Pages sirva los archivos tal cual)
 ├── perfil_cv.txt           (base de conocimiento; igual que PERFIL)
 ├── CLAUDE.md
@@ -28,7 +28,7 @@ cv-interactivo/
 ```
 - `perfil_cv.txt` debe tener **el mismo contenido** que la constante `PERFIL` de los dos HTML. Si cambias uno, cambia los otros.
 - `1_guiones_videos.md`, `2_prompt_antigravity.md`, `3_guia_fases_3_5_6.md`, `4_prompt_cambios_antigravity.md`: documentación del curso; pueden estar desactualizados (mencionan `gemini-2.5-flash`).
-- **Cuidado con `videos/`**: la v1 usa `videos/pitch.mp4` en horizontal; la v2 espera `pitch.mp4` **vertical (9:16)**. Si ella sustituye el archivo, la v1 cambia también. Si quiere conservar ambos, usar otro nombre para el vertical y actualizar `src` en `index-v2.html`.
+- **Cuidado con `videos/`**: la v1 usa `videos/pitch.mp4` en horizontal; la v2 espera `pitch.mp4` **vertical (9:16)**. Si ella sustituye el archivo, la v1 cambia también. Si quiere conservar ambos, usar otro nombre para el vertical y actualizar `src` en `index.html` (v2).
 - Los archivos que aún no existen **no rompen nada**: la v2 muestra marcadores (fondo azul con «Vídeo próximamente», recuadros de logo con borde discontinuo, CV imprimible desde los datos).
 
 ## Reglas que NO se tocan sin que ella lo pida
@@ -50,7 +50,7 @@ cv-interactivo/
 - Disponibilidad: tiempo completo desde mayo/junio de 2027, híbrido, preferiblemente España, abierta a Europa y Latinoamérica.
 - Titular de la portada (v2): «Donde otros ven datos, yo veo *decisiones*.» / «Where others see data, I see *decisions*.»
 
-## Versión 2 (`index-v2.html`): cómo está hecha
+## Versión 2 (`index.html`): cómo está hecha
 **Una sola página HTML que cambia de contenido según la ruta.** Dentro hay tres bloques: `<style>`, el marcado base (barra superior, menú, secciones vacías `#c-…`, botón y ventana del asistente, modal) y un `<script>` IIFE con todo el contenido y la lógica.
 
 ### Rutas
@@ -88,14 +88,13 @@ Minimalista azul. Tokens en `:root` (claro) y `html[data-theme="dark"]`: acento 
 - Los textos acentuados se guardan en UTF-8 (NFC).
 - La vista previa de Claude (iframe) bloquea algunas APIs del navegador; el resultado real es el de GitHub Pages.
 
-## Versión 1 (`index.html`), resumen
+## Versión 1 (`index-v1.html`), resumen
 Una página con scroll: pantalla de entrada con la pregunta «¿Buscas a alguien que convierta datos desordenados en decisiones claras?» y botón «Conóceme»; presentación con vídeo; sección «Qué puedo aportar» (habilidades + formación); experiencia; proyectos; chat flotante. Modelo de chat fijo `gemini-3.5-flash-lite` (alternativa `gemini-3.8-flash`; `2.5-flash` da 404 y `2.0-flash` está retirado). Idiomas con diccionarios `TXT` (clave = texto español normalizado → HTML inglés) y `ATTR`; `window.MRM.unmatched` lista claves sin coincidencia. Si cambias texto visible en español, actualiza su entrada. Estilos nuevos van antes de `/* Pie */ footer {` y el pie usa `body > footer`.
 
 ## Pendientes conocidos
 - **Chat sin clave para visitantes** (lo más importante): hoy cada visitante necesita su propia clave de Gemini, así que para casi todos el chat avanzado no sirve. Solución acordada: servidor intermedio (p. ej. Cloudflare Worker, gratis) que guarde la clave como secreto, acepte solo peticiones desde su web y limite mensajes por visitante; después rellenar `PROXY_URL` y quitar el panel de clave. Necesita su ordenador personal, cuenta de Cloudflare y la clave.
 - Subir los archivos pendientes (PDF del CV en ES/EN, logos, vídeo vertical y portadas) y comprobar la web ya publicada.
 - Fechas de inicio y fin de Formación (para la barra de progreso), resultado concreto de L'Oréal Brandstorm, enlaces a proyectos (NovaHogar, etc.), resultados medibles de Adform y Venezolano de Crédito, confirmar «Banca» y las traducciones al inglés de los títulos de ESIC.
-- Decidir qué hacer con `index.html` (v1) cuando la v2 esté terminada (por ejemplo, que `index.html` sea la v2).
 - Posibles vídeos en inglés.
 
 ## Git
