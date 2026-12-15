@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mariela Rivero Montiel · Digital Business y datos</title>
 <meta name="description" content="CV interactivo de Mariela Rivero Montiel: profesional junior en Digital Business, apasionada por los datos. Product Marketing, CRM y análisis en Madrid.">
-<meta name="theme-color" content="#FAFBFE">
+<meta name="theme-color" content="#F6D6DF">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mariela Rivero Montiel · Digital Business y datos">
 <meta property="og:description" content="Profesional junior en Digital Business, apasionada por los datos. Product Marketing, CRM e insights.">
@@ -32,7 +32,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..700,0..100&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
 /* ============ Tokens ============ */
 :root{
@@ -384,8 +384,8 @@ footer .clock{font-family:var(--mono)}
   body.printing #print-cv{display:block !important;color:#111;font-size:9.8pt;line-height:1.4;font-family:var(--sans)}
   #print-cv h1{font-size:22pt;margin:0 0 2pt;letter-spacing:-.02em}
   #print-cv .pc-sub{color:#444;margin-bottom:4pt}
-  #print-cv .pc-contact{color:#333;font-size:9pt;margin-bottom:8pt;padding-bottom:6pt;border-bottom:1.5pt solid #2563EB}
-  #print-cv h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:.08em;color:#2563EB;margin:9pt 0 3pt}
+  #print-cv .pc-contact{color:#333;font-size:9pt;margin-bottom:8pt;padding-bottom:6pt;border-bottom:1.5pt solid #B0185A}
+  #print-cv h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:.08em;color:#B0185A;margin:9pt 0 3pt}
   #print-cv h3{font-size:10.5pt;margin:5pt 0 0}
   #print-cv .pc-meta{color:#555;font-size:9pt}
   #print-cv ul{margin:2pt 0 2pt 14pt;padding:0;list-style:disc}
@@ -489,6 +489,212 @@ body.ai-open .fab{display:none}
   .pbox p{font-size:.88rem}
 }
 
+/* =====================================================================
+   DISEÑO «EXPOSICIÓN»: cada página es una sala con su color de pared;
+   los datos van en cartelas (papel colgado) y los vídeos, enmarcados.
+   Este bloque va al final y sustituye la piel anterior.
+===================================================================== */
+:root{
+  --ink:#231A33; --muted:#5A4F68; --line:rgba(35,26,51,.16);
+  --surface:#FFFFFF; --paper:#FFFFFF; --bg2:#F5F1F8;
+  --accent:#B0185A; --accent-ink:#FFFFFF; --accent-soft:#F8DDE8;
+  --hl:#F9C846; --hl-ink:#231A33;
+  --wall:#F6D6DF;
+  --shadow:0 1px 0 rgba(35,26,51,.06),0 14px 26px -18px rgba(35,26,51,.45);
+  --r:4px;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --mono:'Instrument Sans',system-ui,sans-serif;
+  --code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html[data-theme="dark"]{
+  --ink:#F7EFF6; --muted:#C9BBD2; --line:rgba(247,239,246,.16);
+  --surface:#251D31; --paper:#251D31; --bg2:#2E2540;
+  --accent:#FF86B5; --accent-ink:#231A33; --accent-soft:#45233A;
+  --hl:#F9C846; --hl-ink:#231A33;
+  --wall:#3A1F2C;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 16px 30px -18px rgba(0,0,0,.8);
+}
+/* Paredes de cada sala */
+body.page-inicio{--wall:#F6D6DF}
+body.page-sobre-mi{--wall:#D3EBDD}
+body.page-experiencia{--wall:#F6E6B4}
+body.page-proyectos{--wall:#DFD7F3}
+body.page-formacion{--wall:#D2E3F3}
+body.page-habilidades{--wall:#F8D8C4}
+html[data-theme="dark"] body.page-inicio{--wall:#3A1F2C}
+html[data-theme="dark"] body.page-sobre-mi{--wall:#18322A}
+html[data-theme="dark"] body.page-experiencia{--wall:#352C14}
+html[data-theme="dark"] body.page-proyectos{--wall:#29213F}
+html[data-theme="dark"] body.page-formacion{--wall:#172A3D}
+html[data-theme="dark"] body.page-habilidades{--wall:#3A2418}
+/* La última sala, Contacto, es oscura en los dos temas */
+body.page-contacto{
+  --wall:#231A33; --ink:#F7EFF6; --muted:#CFC2D8; --line:rgba(247,239,246,.18);
+  --surface:#30253F; --paper:#30253F; --bg2:#3A2E4B;
+  --accent:#FF86B5; --accent-ink:#231A33; --accent-soft:#4A2640;
+}
+html[data-theme="dark"] body.page-contacto{--wall:#140E1D}
+
+body{background:var(--wall);--bg:var(--wall);font-family:var(--sans);font-size:1.0625rem;transition:background-color .6s ease}
+::selection{background:var(--hl);color:var(--hl-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px}
+.progress{background:var(--accent);height:4px}
+
+/* Una sola animación de entrada: la pared que se repinta (y el titular de la portada) */
+.reveal,.reveal.in{opacity:1;transform:none;transition:none}
+.page.active{animation:none}
+
+/* Títulos */
+.page-head h1,.h2,.hello .name,.exp .card h3,.proj h3,.contact-big,.lead,.quote,.menu a,.sheet h2,.edu h3,.ai-head b,.pager strong{font-family:var(--display);font-optical-sizing:auto;font-variation-settings:"SOFT" 50;letter-spacing:-.015em}
+.page-head h1{font-weight:600;font-size:clamp(2.6rem,6.4vw,5rem);line-height:1;margin:1rem 0 1rem}
+.page-head .sub{font-size:1.15rem;color:var(--muted);max-width:36rem}
+.em{font-family:var(--display);font-style:italic;font-weight:500;color:var(--accent);font-variation-settings:"SOFT" 100}
+.h2{font-weight:600}
+.h2 small{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:600;color:var(--muted)}
+
+/* Rótulo de sala (sustituye a la etiqueta en mayúsculas) */
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:600;color:var(--ink);padding:.3rem .85rem .3rem .4rem;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper)}
+.eyebrow::before{content:"";width:1.1rem;height:1.1rem;border-radius:50%;background:var(--wall);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* Etiquetas que antes iban en mayúsculas y monoespaciada */
+.pbox h4,.facts dt,.skill-group h3,.pager small,.sheet dt,.avail dt,.companies .cl,.companies span:first-child,.msg .src{font-family:var(--sans);text-transform:none;letter-spacing:0;font-weight:600;font-size:.88rem;color:var(--muted)}
+.skill-group h3{font-family:var(--display);font-size:1.35rem;color:var(--ink);font-weight:600;margin-bottom:.6rem}
+
+/* Barra superior: plano de sala, sin sombras */
+.topbar{background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;box-shadow:none;height:58px}
+.brand{font-family:var(--display);font-weight:600;font-size:1.08rem;font-variation-settings:"SOFT" 100}
+.links a{color:var(--muted);font-weight:500;font-size:.92rem;border-radius:999px}
+.links a:hover{background:var(--bg2);color:var(--ink)}
+.links a[aria-current="page"]{background:var(--wall);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.current{font-family:var(--sans)}
+.ibtn{border:1.5px solid var(--ink);background:var(--paper);color:var(--ink)}
+.ibtn:hover{border-color:var(--accent);color:var(--accent)}
+.ibtn.cv{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ibtn.cv:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);filter:none}
+.menu{background:var(--wall)}
+.menu a{font-weight:600;border-bottom:1.5px solid var(--line)}
+.menu a span{font-family:var(--sans);font-weight:600;font-size:.9rem;letter-spacing:0;color:var(--muted)}
+.menu a:hover,.menu a[aria-current="page"]{color:var(--accent)}
+
+/* Cartelas: papel colgado, esquinas casi rectas */
+.card{background:var(--paper);border:0;border-radius:var(--r);box-shadow:var(--shadow)}
+.tag{background:transparent;color:var(--ink);border:1.5px solid currentColor;font-family:var(--sans);font-weight:600;font-size:.8rem;padding:.18rem .7rem}
+.tag.hl{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip{background:var(--paper);border:1.5px solid var(--line);border-radius:6px;font-weight:500}
+.btn{border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:600}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);filter:none}
+.btn.hl{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.hl:hover{filter:brightness(1.08);color:var(--accent-ink)}
+.dots li::before{border-radius:1px;width:8px;height:2px;top:.8em;background:var(--accent)}
+.pager{border-top:1.5px solid var(--ink)}
+.pager a{border-radius:6px}
+.pager a:hover{border-color:var(--ink);background:var(--paper)}
+.pager small{font-size:.85rem}
+
+/* ===== Portada ===== */
+.formula{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:none;font-family:var(--code);font-size:.9rem}
+.formula .fx{background:var(--wall);color:var(--ink);border-radius:3px;box-shadow:inset 0 0 0 1.5px var(--ink);font-family:var(--display);font-style:italic}
+.formula .res.tag.hl{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.formula .caret{background:var(--accent)}
+#hl{font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1;font-variation-settings:"SOFT" 50;color:var(--ink)}
+#hl .em{font-weight:500}
+.hello .hi{font-family:var(--sans);font-size:1rem;color:var(--muted)}
+.hello .name{font-weight:600}
+.hello .title{color:var(--ink);font-weight:500}
+.hello .bio{color:var(--muted)}
+
+/* Vídeos colgados como obras: marco fino de tinta + paspartú blanco */
+.phone,.split-vid .vframe{border:clamp(6px,1.4vw,14px) solid var(--paper);border-radius:2px;outline:clamp(3px,.5vw,5px) solid var(--ink);box-shadow:0 34px 50px -30px rgba(35,26,51,.6);background:#1A1226}
+.phone video,.vframe video{background:#1A1226}
+.phone-ph{background:linear-gradient(160deg,#231A33,#5B1D45 70%,#B0185A);color:#F8DDE8}
+.vsound{background:var(--hl);color:var(--hl-ink);border-radius:999px}
+.vbar i{background:var(--hl)}
+.plaque{margin:1.6rem 0 0;max-width:15rem;padding:.75rem .9rem;background:var(--paper);box-shadow:var(--shadow);border-radius:2px;font-size:.86rem;line-height:1.4;color:var(--muted)}
+.plaque b{display:block;color:var(--ink);font-family:var(--display);font-size:1rem;font-weight:600}
+.split-vid .vcap{font-size:.9rem;color:var(--muted)}
+.split-vid .vcap .tag{display:none}
+
+/* Logos de empresas: fichas de papel */
+.companies{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.companies .logo{border:1.5px dashed var(--line);border-radius:4px;background:var(--paper)}
+.companies .logo.has{border:0;box-shadow:var(--shadow);background:#fff}
+.companies .logo b{font-family:var(--display);color:var(--ink);font-weight:600}
+
+/* ===== Sobre mí ===== */
+.lead{font-weight:500;font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.2}
+.facts div{border-bottom:1.5px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts.card{padding:.6rem 1.5rem}
+.about-cols p{color:var(--ink)}
+
+/* ===== Experiencia: cada puesto es una obra con su cartela ===== */
+.exp-meta{font-family:var(--sans);font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.exp-meta::after{border-radius:2px;width:14px;height:14px;background:var(--accent);box-shadow:none}
+.exp-meta::before{background:var(--ink);width:1.5px}
+.exp .card{padding:1.8rem 2rem}
+.exp .card h3{font-weight:600}
+.exp .role{color:var(--muted)}
+.exp .role .tag{margin-left:.2rem}
+.exp .figure{background:var(--ink);color:var(--paper);border-radius:3px}
+.exp .figure b{font-family:var(--display);font-weight:600;font-size:2.1rem;font-variant-numeric:lining-nums}
+details.more summary{color:var(--accent)}
+
+/* ===== Proyectos ===== */
+.proj.featured{border-top:0;box-shadow:inset 0 6px 0 var(--accent),var(--shadow)}
+.proj h3{font-weight:600}
+.pbox{background:var(--bg2);border:0;border-radius:3px}
+.pbox.res{background:var(--wall);box-shadow:inset 3px 0 0 var(--ink)}
+.pbox.res p{color:var(--ink)}
+
+/* ===== Formación ===== */
+.edu .ic{background:var(--wall);color:var(--ink);border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.edu h3{font-weight:600}
+.certs li{border-bottom:1.5px solid var(--line)}
+
+/* ===== Habilidades: niveles como escala de medida ===== */
+.lvl b{font-weight:600}
+.lvl .segs{gap:3px}
+.lvl .segs i{border-radius:1px;background:var(--line)}
+.lvl .segs i.on{background:var(--ink)}
+.lvl em{font-family:var(--sans);color:var(--muted)}
+.skill-group .lvl{border-bottom:1.5px solid var(--line)}
+
+/* ===== Contacto (sala oscura) ===== */
+.contact-big{font-weight:600}
+.mail{font-family:var(--sans);font-weight:500;background:var(--paper);border:1.5px solid var(--line);border-radius:4px}
+.copied{font-family:var(--sans)}
+
+/* ===== Asistente ===== */
+.fab{background:var(--accent);color:var(--accent-ink);border-radius:999px;box-shadow:0 14px 28px -12px rgba(35,26,51,.55)}
+.ai-pop{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;box-shadow:0 30px 60px -24px rgba(35,26,51,.6)}
+.ai-head{background:var(--ink);color:var(--paper)}
+.ai-head .ibtn{background:transparent;border:1.5px solid currentColor;color:inherit}
+.msg{border-radius:10px}
+.msg.user{background:var(--ink);color:var(--paper)}
+.msg.bot{background:var(--bg2);border:0}
+.chat-form{background:var(--paper)}
+.chat-form input,details.keybox input{background:var(--paper);border:1.5px solid var(--line);color:var(--ink)}
+.quick button{background:var(--paper);border:1.5px solid var(--line)}
+details.keybox{background:var(--paper)}
+
+/* ===== Pie y ventana resumen ===== */
+footer{border-top:1.5px solid var(--ink);color:var(--muted)}
+footer .clock{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.modal{background:rgba(20,14,29,.6)}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:8px}
+
+@media (max-width:760px){
+  .page-head h1{font-size:clamp(2.2rem,11vw,3rem)}
+  .plaque{display:none}
+  .exp .card{padding:1.3rem 1.2rem}
+}
+body.page-contacto .card{box-shadow:inset 0 0 0 1.5px var(--line)}
+@media (prefers-reduced-motion:reduce){body{transition:none}}
+
 </style>
 </head>
 <body>
@@ -565,6 +771,7 @@ body.ai-open .fab{display:none}
               </div>
             </div>
           </div>
+          <p class="plaque"><b>Mariela Rivero Montiel</b><span data-i="plaque.d"></span></p>
         </div>
       </div>
       <div id="home-rest"></div>
@@ -681,23 +888,24 @@ const S = {
   'vid.soon': X('Vídeo próximamente', 'Video coming soon'),
   'vid.play': X('Reproducir', 'Play'),
   'vid.pause': X('Pausar', 'Pause'),
+  'plaque.d': X('Madrid. Presentación en vídeo.', 'Madrid. Video introduction.'),
   'vid.pitch.aria': X('Vídeo de presentación de Mariela', "Mariela's introduction video"),
   'sum.eyebrow': X('Para reclutadores', 'For recruiters'),
   'sum.title': X('Resumen en 30 s', '30-second summary'),
   /* cabeceras */
-  'h.sobre-mi.e': X('02 · Perfil', '02 · Profile'),
+  'h.sobre-mi.e': X('Sala 2', 'Room 2'),
   'h.sobre-mi.t': X('Sobre mí', 'About me'),
   'h.sobre-mi.s': X('Datos y negocio: una combinación que me gusta explicar con claridad.', 'Data and business: a combination I like to explain clearly.'),
-  'h.experiencia.e': X('03 · Trayectoria', '03 · Career'),
+  'h.experiencia.e': X('Sala 3', 'Room 3'),
   'h.experiencia.t': X('Experiencia', 'Experience'),
   'h.experiencia.s': X('Tres equipos, tres sectores: lo que hice en cada uno.', 'Three teams, three sectors: what I did in each one.'),
-  'h.proyectos.e': X('04 · Casos', '04 · Cases'),
+  'h.proyectos.e': X('Sala 4', 'Room 4'),
   'h.proyectos.t': X('Proyectos', 'Projects'),
   'h.proyectos.s': X('Casos reales y académicos: el reto y qué se consiguió.', 'Real and academic cases: the challenge and what was achieved.'),
-  'h.formacion.e': X('05 · Formación', '05 · Education'),
+  'h.formacion.e': X('Sala 5', 'Room 5'),
   'h.formacion.t': X('Formación', 'Education'),
   'h.formacion.s': X('Una base sólida: administración digital, datos e inteligencia artificial.', 'A solid base: digital business, data and artificial intelligence.'),
-  'h.habilidades.e': X('06 · Herramientas', '06 · Toolkit'),
+  'h.habilidades.e': X('Sala 6', 'Room 6'),
   'h.habilidades.t': X('Habilidades', 'Skills'),
   'h.habilidades.s': X('Mi caja de herramientas: con niveles honestos.', 'My toolkit: with honest levels.'),
   'h.videos.e': X('07 · En movimiento', '07 · In motion'),
@@ -706,7 +914,7 @@ const S = {
   'h.asistente.e': X('08 · Pregúntale', '08 · Ask'),
   'h.asistente.t': X('Pregúntale a mi CV', 'Ask my CV'),
   'h.asistente.s': X('Respuestas basadas solo en mi perfil: si algo no está, te lo dirá.', 'Answers based only on my profile: if something is missing, it will say so.'),
-  'h.contacto.e': X('07 · Contacto', '07 · Contact'),
+  'h.contacto.e': X('Sala 7', 'Room 7'),
   'ai.fab': X('Pregúntale a mi CV', 'Ask my CV'),
   'ai.title': X('Asistente de Mariela', "Mariela's assistant"),
   'ai.sub': X('Respuestas basadas solo en su perfil', 'Answers based only on her profile'),
@@ -1007,7 +1215,7 @@ function setTheme(t, persist) {
   $('#ico-moon').style.display = t === 'dark' ? 'none' : '';
   $('#ico-sun').style.display = t === 'dark' ? '' : 'none';
   $('#btn-theme').setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
-  const mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', t === 'dark' ? '#0A1226' : '#FAFBFE');
+  const mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', t === 'dark' ? '#3A1F2C' : '#F6D6DF');
 }
 
 /* ============================================================
