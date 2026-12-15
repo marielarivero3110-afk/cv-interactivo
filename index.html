@@ -720,6 +720,22 @@ body.page-inicio .eq i:nth-child(4){background:var(--ink)}
   .exp .figure b{font-size:48px;line-height:44px}
   .contact-big{font-size:48px}
 }
+/* Móvil: los vídeos van al principio de la página, a una columna */
+@media (max-width:760px){
+  .home-top{grid-template-columns:minmax(0,1fr);grid-template-areas:"phone" "hook" "hello" "cta";padding-top:.5rem}
+  .phone-col{align-self:center;justify-self:center;margin:0 0 1.8rem}
+  .phone{width:min(260px,66vw);border-radius:20px}
+  .vsound{width:32px;height:32px}
+  .vsound svg{width:15px;height:15px}
+  .vpause{width:28px;height:28px;font-size:.7rem}
+  .vui{padding:.7rem}
+  .hello .title{font-size:18px;line-height:27px}
+  .hello .bio{font-size:16px;line-height:26px}
+  .split{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .split-vid{position:static;order:-1;justify-self:center;width:min(260px,66vw)}
+  .split-vid .vframe{border-radius:20px}
+  .split-vid .vcap{font-size:14px}
+}
 @media (prefers-reduced-motion:reduce){.links a,.ibtn,.btn,.btn::after,.lnk,#btn-cv2,.lbox .lrow,.exp .card,.pager a{transition:none}}
 </style>
 </head>
