@@ -22,10 +22,10 @@ cv-interactivo/
 ├── perfil_cv.txt           (base de conocimiento; igual que PERFIL)
 ├── CLAUDE.md
 ├── fonts/                  Instrument Serif (regular e itálica), Hanken Grotesk y Archivo (.woff2, del toolkit)
-├── CV-Mariela-ES.pdf       (PENDIENTE: lo subirá ella)
-├── CV-Mariela-EN.pdf       (PENDIENTE)
-├── logos/                  (PENDIENTE) adform.png · sweet-space-museum.png · venezolano-de-credito.png
-└── videos/                 pitch.mp4 · proyecto.mp4 · habilidades.mp4 y sus portadas pitch.jpg · proyecto.jpg · habilidades.jpg
+├── CV-Mariela-ES.pdf       (PENDIENTE: los PDF que envió el 15-12-2026 llevan su teléfono; no publicar hasta que lo quite o lo autorice)
+├── CV-Mariela-EN.pdf       (PENDIENTE, igual)
+├── logos/                  adform.png · sweet-space-museum.png · venezolano-de-credito.png (recortados, 120 px de alto o menos)
+└── videos/                 pitch.mp4 · proyecto.mp4 · habilidades.mp4 (horizontales, 1920×1080) y portadas pitch.jpg · proyecto.jpg · habilidades.jpg (720×1280, fotograma recortado al centro)
 ```
 - `perfil_cv.txt` debe tener **el mismo contenido** que la constante `PERFIL` de los dos HTML. Si cambias uno, cambia los otros.
 - `1_guiones_videos.md`, `2_prompt_antigravity.md`, `3_guia_fases_3_5_6.md`, `4_prompt_cambios_antigravity.md`: documentación del curso; pueden estar desactualizados (mencionan `gemini-2.5-flash`).
@@ -101,7 +101,7 @@ Una página con scroll: pantalla de entrada con la pregunta «¿Buscas a alguien
 
 ## Pendientes conocidos
 - **Chat sin clave para visitantes** (lo más importante): hoy cada visitante necesita su propia clave de Gemini, así que para casi todos el chat avanzado no sirve. Solución acordada: servidor intermedio (p. ej. Cloudflare Worker, gratis) que guarde la clave como secreto, acepte solo peticiones desde su web y limite mensajes por visitante; después rellenar `PROXY_URL` y quitar el panel de clave. Necesita su ordenador personal, cuenta de Cloudflare y la clave.
-- Subir los archivos pendientes (PDF del CV en ES/EN, logos, vídeo vertical y portadas) y comprobar la web ya publicada.
+- PDF del CV (ES/EN): ella los tiene, pero llevan el teléfono (+34…) y el español está desactualizado (sin Adform, «Becaria de Operaciones», Sweet Space «Presente», «estudiante»). Publicarlos solo cuando ella lo decida. Vídeo vertical: opcional.
 - Fechas de inicio y fin de Formación (para la barra de progreso), resultado concreto de L'Oréal Brandstorm, enlaces a proyectos (NovaHogar, etc.), resultados medibles de Adform y Venezolano de Crédito, confirmar «Banca» y las traducciones al inglés de los títulos de ESIC.
 - Posibles vídeos en inglés.
 
