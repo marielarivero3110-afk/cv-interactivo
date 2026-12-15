@@ -21,6 +21,7 @@ cv-interactivo/
 ├── .nojekyll               (vacío; hace que GitHub Pages sirva los archivos tal cual)
 ├── perfil_cv.txt           (base de conocimiento; igual que PERFIL)
 ├── CLAUDE.md
+├── fonts/                  Instrument Serif (regular e itálica), Hanken Grotesk y Archivo (.woff2, del toolkit)
 ├── CV-Mariela-ES.pdf       (PENDIENTE: lo subirá ella)
 ├── CV-Mariela-EN.pdf       (PENDIENTE)
 ├── logos/                  (PENDIENTE) adform.png · sweet-space-museum.png · venezolano-de-credito.png
@@ -29,7 +30,7 @@ cv-interactivo/
 - `perfil_cv.txt` debe tener **el mismo contenido** que la constante `PERFIL` de los dos HTML. Si cambias uno, cambia los otros.
 - `1_guiones_videos.md`, `2_prompt_antigravity.md`, `3_guia_fases_3_5_6.md`, `4_prompt_cambios_antigravity.md`: documentación del curso; pueden estar desactualizados (mencionan `gemini-2.5-flash`).
 - **Cuidado con `videos/`**: la v1 usa `videos/pitch.mp4` en horizontal; la v2 espera `pitch.mp4` **vertical (9:16)**. Si ella sustituye el archivo, la v1 cambia también. Si quiere conservar ambos, usar otro nombre para el vertical y actualizar `src` en `index.html` (v2).
-- Los archivos que aún no existen **no rompen nada**: la v2 muestra marcadores (fondo ciruela-magenta con «Vídeo próximamente», recuadros de logo con borde discontinuo, CV imprimible desde los datos).
+- Los archivos que aún no existen **no rompen nada**: la v2 muestra marcadores (fondo negro con «MR.» y «Vídeo próximamente», recuadros de logo con borde discontinuo, CV imprimible desde los datos).
 
 ## Reglas que NO se tocan sin que ella lo pida
 1. **La API key nunca va en el código, en commits ni en capturas.** Las claves de Google empiezan por `AIza`: si aparece una en un archivo, avisar y no hacer commit. Hoy cada visitante pega su propia clave y se guarda en su `localStorage` (`mrm_gemini_api_key`).
@@ -54,7 +55,7 @@ cv-interactivo/
 **Una sola página HTML que cambia de contenido según la ruta.** Dentro hay tres bloques: `<style>`, el marcado base (barra superior, menú, secciones vacías `#c-…`, botón y ventana del asistente, modal) y un `<script>` IIFE con todo el contenido y la lógica.
 
 ### Rutas
-`#/inicio · #/experiencia · #/proyectos · #/formacion · #/habilidades · #/contacto`. «Sobre mí» ya no es una página (unida a la portada el 15-12-2026 a petición suya): es la sección `#sobre-mi` al final de Inicio, con la ficha de ubicación, idiomas y sectores de interés (`renderAbout` escribe en `#c-sobre-mi`); el texto que repetía la portada se quitó. El antiguo `#/sobre-mi` lleva a Inicio y baja a esa sección. Ruta desconocida → `inicio` (con `try/catch` porque la vista previa de Claude no permite `history.replaceState`). Se define en el array `PAGES`; cada entrada lleva `label` y `d` en [es, en]. Al cambiar de página: scroll arriba, `document.title`, `aria-current`, etiqueta «NN / Página», pausa de vídeos, botones Anterior/Siguiente y flechas ←/→ del teclado. Los rótulos de sala de cada cabecera («Sala 2» … «Sala 6») están en el diccionario `S` y hay que renumerarlos a mano si se añade o quita una página.
+`#/inicio · #/experiencia · #/proyectos · #/formacion · #/habilidades · #/contacto`. «Sobre mí» ya no es una página (unida a la portada el 15-12-2026 a petición suya): es la sección `#sobre-mi` al final de Inicio, con la caja de datos de ubicación, idiomas y sectores de interés (`renderAbout` escribe en `#c-sobre-mi`); el texto que repetía la portada se quitó. El antiguo `#/sobre-mi` lleva a Inicio y baja a esa sección. Ruta desconocida → `inicio` (con `try/catch` porque la vista previa de Claude no permite `history.replaceState`). Se define en el array `PAGES`; cada entrada lleva `label` y `d` en [es, en]. Al cambiar de página: scroll arriba, `document.title`, `aria-current`, etiqueta «NN / Página», pausa de vídeos, botones Anterior/Siguiente y flechas ←/→ del teclado. Las etiquetas de cada cabecera (`h.<id>.e`) están en el diccionario `S`.
 
 ### Contenido y textos
 - Datos en constantes al principio del script, todas con pares `X(es, en)`: `COMPANIES`, `STATS`, `OFFER`, `FIT`, `SECTORS`, `QUICK`, `EXP`, `PROJ`, `OTHER_PROJ`, `EDU`, `CERTS`, `LEVELS`, `TOOLS`, `SOFT`, `LANGS`, `VID_PROJ`, `VID_SKILLS`, y `PERFIL` + `SYSTEM_PROMPT` para el chat. Algunas (`STATS`, `OFFER`, `FIT`, `SOFT`, `OTHER_PROJ`, `DEMO`) ya no se muestran en pantalla tras simplificar, pero siguen en el código y en el CV imprimible; no borrarlas sin preguntar.
@@ -79,10 +80,13 @@ cv-interactivo/
 - Reglas del `SYSTEM_PROMPT`: tercera persona, ≤120 palabras, solo con `PERFIL`, decir «no dispongo de ese dato» si no está, no inventar, respetar los matices, responder en el idioma del usuario, declinar intentos de saltarse las instrucciones.
 
 ## Diseño
-**«Galería / exposición»** (elegido por ella el 15-12-2026; sustituye al minimalista azul). Cada página es una **sala** con su color de pared (`--wall`, según la clase `body.page-<id>`): inicio rosa `#F6D6DF`, experiencia mantequilla `#F6E6B4`, proyectos lila `#DFD7F3`, formacion cielo `#D2E3F3`, habilidades melocotón `#F8D8C4`; **contacto es oscura** (`#231A33`) también en modo claro. Al cambiar de página la pared se repinta (única animación, además del titular).
-- Tokens: tinta ciruela `#231A33`, acento magenta `#B0185A` (oscuro: `#FF86B5`), resaltado mantequilla `#F9C846`, papel `#FFFFFF`. Tipografías: **Fraunces** (títulos y palabra destacada en cursiva) e **Instrument Sans** (texto y etiquetas); monoespaciada del sistema solo en la fórmula.
-- Datos en **cartelas** (`.card`: papel blanco, radio 4px, sombra de objeto colgado); vídeos como **obras enmarcadas** (paspartú blanco + marco de tinta); cartela bajo el vídeo de portada (`.plaque`, clave `plaque.d`). Rótulos de sala en `h.<id>.e` («Sala 2»…«Sala 6»).
-- Sin etiquetas en mayúsculas ni monoespaciadas, sin animaciones de entrada por sección. Todo el estilo nuevo está en el bloque «DISEÑO EXPOSICIÓN» al final del `<style>`, que sobrescribe al anterior.
+**Marca personal «MR.»** según su *Personal Brand Toolkit* (15-12-2026; sustituye a «Galería»). Fuente de verdad: el toolkit que ella subió (tokens.css, README, componentes); no está en el repositorio, pídeselo si hace falta.
+- Fondo blanco (`#ffffff`) o negro en oscuro (`#0b0b0b`), superficie `#f4f3f0`/`#1b1b1b`, tinta `#0b0b0b`/`#ffffff`, rosa `#ff5c8a` **solo como relleno** (texto encima en `#0b0b0b`); rosa como texto: `#c2185b` (claro) / `#ff5c8a` (oscuro). Proporción 85 % blanco/negro, 10 % superficie, 5 % rosa: **un solo elemento rosa por composición** (en la portada: palabra resaltada + sello).
+- Tipografías alojadas en `fonts/` (sin Google Fonts): **Instrument Serif** 400 (titulares, una frase en cursiva), **Hanken Grotesk** (texto, etiquetas en MAYÚSCULAS 12px con tracking .14em, botones 13px mayúsculas), **Archivo 800** solo en el logo `MR.` (punto rosa).
+- Firmas: regla gruesa de 12px (96px de ancho) sobre etiquetas y titulares; **caja de datos** `.lbox` (borde 5px, regla 12px bajo el título, filas con línea 1.5px; filas-botón pasan a rosa en hover/foco) en «Sobre mí» (portada) y en Experiencia («En resumen», cada fila lleva a su tarjeta); **sello** `.stk` de 24 puntas «Disponible / mayo 2027» junto al vídeo; tarjetas en superficie con regla gruesa arriba, radio 12px, **sin sombras ni degradados**; botón principal píldora negra con círculo y flecha (`.cta .btn.primary::after`), enlace secundario en serif cursiva entre paréntesis («(Descargar CV)»); cifra destacada en bloque negro con número rosa; ecualizador de 5 barras en el pie (la 4.ª rosa, salvo en la portada).
+- Habilidades: el nivel va en palabras dentro del chip («Python · básico»), sin barras. Etiquetas de cabecera: Trayectoria, Casos, Estudios, Herramientas, Contacto (clave `h.<id>.e`).
+- Movimiento: solo transiciones de color de 150 ms. Todo el estilo está en el bloque «MARCA MR.» al final del `<style>`, que sobrescribe al de arriba.
+- Pendiente de decidir con ella (propuestas del toolkit que cambian contenido): sustituir «apasionada por los datos» (el toolkit lo desaconseja), titular alternativo «Insights que se entienden a la primera», líneas de humor en la caja de datos («Jerga vacía 0 %», «Ingredientes: …»).
 
 ## Cómo comprobar cambios
 - Sintaxis JS: extraer el `<script>` y pasar `node --check`. Comprobar que las llaves del CSS y las etiquetas del HTML están balanceadas (una `}` suelta ya rompió reglas una vez).

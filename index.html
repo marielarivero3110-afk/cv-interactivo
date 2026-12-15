@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mariela Rivero Montiel · Digital Business y datos</title>
 <meta name="description" content="CV interactivo de Mariela Rivero Montiel: profesional junior en Digital Business, apasionada por los datos. Product Marketing, CRM y análisis en Madrid.">
-<meta name="theme-color" content="#F6D6DF">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mariela Rivero Montiel · Digital Business y datos">
 <meta property="og:description" content="Profesional junior en Digital Business, apasionada por los datos. Product Marketing, CRM e insights.">
@@ -30,9 +30,6 @@
   "sameAs":["https://www.linkedin.com/in/mariela-rivero-montiel-543289259/"]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..700,0..100&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
 /* ============ Tokens ============ */
 :root{
@@ -384,8 +381,8 @@ footer .clock{font-family:var(--mono)}
   body.printing #print-cv{display:block !important;color:#111;font-size:9.8pt;line-height:1.4;font-family:var(--sans)}
   #print-cv h1{font-size:22pt;margin:0 0 2pt;letter-spacing:-.02em}
   #print-cv .pc-sub{color:#444;margin-bottom:4pt}
-  #print-cv .pc-contact{color:#333;font-size:9pt;margin-bottom:8pt;padding-bottom:6pt;border-bottom:1.5pt solid #B0185A}
-  #print-cv h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:.08em;color:#B0185A;margin:9pt 0 3pt}
+  #print-cv .pc-contact{color:#333;font-size:9pt;margin-bottom:8pt;padding-bottom:6pt;border-bottom:1.5pt solid #c2185b}
+  #print-cv h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:.08em;color:#c2185b;margin:9pt 0 3pt}
   #print-cv h3{font-size:10.5pt;margin:5pt 0 0}
   #print-cv .pc-meta{color:#555;font-size:9pt}
   #print-cv ul{margin:2pt 0 2pt 14pt;padding:0;list-style:disc}
@@ -490,217 +487,240 @@ body.ai-open .fab{display:none}
 }
 
 /* =====================================================================
-   DISEÑO «EXPOSICIÓN»: cada página es una sala con su color de pared;
-   los datos van en cartelas (papel colgado) y los vídeos, enmarcados.
+   MARCA «MR.» (Personal Brand Toolkit). Fondo blanco/negro, un solo
+   elemento rosa por composición, regla gruesa, caja de datos y sello.
    Este bloque va al final y sustituye la piel anterior.
 ===================================================================== */
+@font-face{font-family:"Instrument Serif";src:url("fonts/InstrumentSerif-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("fonts/InstrumentSerif-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url("fonts/HankenGrotesk-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Archivo";src:url("fonts/Archivo-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 :root{
-  --ink:#231A33; --muted:#5A4F68; --line:rgba(35,26,51,.16);
-  --surface:#FFFFFF; --paper:#FFFFFF; --bg2:#F5F1F8;
-  --accent:#B0185A; --accent-ink:#FFFFFF; --accent-soft:#F8DDE8;
-  --hl:#F9C846; --hl-ink:#231A33;
-  --wall:#F6D6DF;
-  --shadow:0 1px 0 rgba(35,26,51,.06),0 14px 26px -18px rgba(35,26,51,.45);
-  --r:4px;
-  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --serif:'Fraunces',Georgia,'Times New Roman',serif;
-  --display:'Fraunces',Georgia,'Times New Roman',serif;
-  --mono:'Instrument Sans',system-ui,sans-serif;
-  --code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --white:#ffffff; --ink-900:#0b0b0b; --pink-500:#ff5c8a; --pink-100:#ffe3ec; --pink-700:#c2185b; --grey-600:#5f5f5f; --grey-100:#f4f3f0;
+  --bg:#ffffff; --surface:#f4f3f0; --ink:#0b0b0b; --ink-muted:#5f5f5f; --muted:#5f5f5f; --rule:#0b0b0b; --hairline:#e2e0db; --line:#e2e0db; --border-strong:#767676;
+  --accent:#ff5c8a; --on-accent:#0b0b0b; --accent-ink:#0b0b0b; --accent-text:#c2185b; --focus:#0b0b0b;
+  --accent-soft:#ffe3ec; --bg2:#f4f3f0; --paper:#ffffff; --hl:#ff5c8a; --hl-ink:#0b0b0b;
+  --radius-sm:6px; --radius-md:12px; --radius-lg:24px; --radius-pill:999px; --r:12px;
+  --rule-hair:1.5px; --rule-label:5px; --rule-bar:12px;
+  --shadow:none;
+  --font-serif:"Instrument Serif",Georgia,serif; --font-sans:"Hanken Grotesk",system-ui,sans-serif; --font-logo:"Archivo",system-ui,sans-serif;
+  --sans:var(--font-sans); --serif:var(--font-serif); --mono:var(--font-sans); --code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 html[data-theme="dark"]{
-  --ink:#F7EFF6; --muted:#C9BBD2; --line:rgba(247,239,246,.16);
-  --surface:#251D31; --paper:#251D31; --bg2:#2E2540;
-  --accent:#FF86B5; --accent-ink:#231A33; --accent-soft:#45233A;
-  --hl:#F9C846; --hl-ink:#231A33;
-  --wall:#3A1F2C;
-  --shadow:0 1px 0 rgba(0,0,0,.3),0 16px 30px -18px rgba(0,0,0,.8);
+  --bg:#0b0b0b; --surface:#1b1b1b; --ink:#ffffff; --ink-muted:#a8a8a8; --muted:#a8a8a8; --rule:#ffffff; --hairline:#2c2c2c; --line:#2c2c2c; --border-strong:#8a8a8a;
+  --accent:#ff5c8a; --on-accent:#0b0b0b; --accent-ink:#0b0b0b; --hl:#ff5c8a; --hl-ink:#0b0b0b;
+  --accent-text:#ff5c8a; --focus:#ff5c8a; --bg2:#1b1b1b; --paper:#1b1b1b; --accent-soft:#2a1a20;
 }
-/* Paredes de cada sala */
-body.page-inicio{--wall:#F6D6DF}
-body.page-experiencia{--wall:#F6E6B4}
-body.page-proyectos{--wall:#DFD7F3}
-body.page-formacion{--wall:#D2E3F3}
-body.page-habilidades{--wall:#F8D8C4}
-html[data-theme="dark"] body.page-inicio{--wall:#3A1F2C}
-html[data-theme="dark"] body.page-experiencia{--wall:#352C14}
-html[data-theme="dark"] body.page-proyectos{--wall:#29213F}
-html[data-theme="dark"] body.page-formacion{--wall:#172A3D}
-html[data-theme="dark"] body.page-habilidades{--wall:#3A2418}
-/* La última sala, Contacto, es oscura en los dos temas */
-body.page-contacto{
-  --wall:#231A33; --ink:#F7EFF6; --muted:#CFC2D8; --line:rgba(247,239,246,.18);
-  --surface:#30253F; --paper:#30253F; --bg2:#3A2E4B;
-  --accent:#FF86B5; --accent-ink:#231A33; --accent-soft:#4A2640;
-}
-html[data-theme="dark"] body.page-contacto{--wall:#140E1D}
-
-body{background:var(--wall);--bg:var(--wall);font-family:var(--sans);font-size:1.0625rem;transition:background-color .6s ease}
-::selection{background:var(--hl);color:var(--hl-ink)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px}
-.progress{background:var(--accent);height:4px}
-
-/* Una sola animación de entrada: la pared que se repinta (y el titular de la portada) */
+body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:26px}
+a{color:var(--accent-text)}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
+.progress{background:var(--ink);height:4px}
 .reveal,.reveal.in{opacity:1;transform:none;transition:none}
 .page.active{animation:none}
+.skip{background:var(--ink);color:var(--bg)}
 
-/* Títulos */
-.page-head h1,.h2,.hello .name,.exp .card h3,.proj h3,.contact-big,.lead,.quote,.menu a,.sheet h2,.edu h3,.ai-head b,.pager strong{font-family:var(--display);font-optical-sizing:auto;font-variation-settings:"SOFT" 50;letter-spacing:-.015em}
-.page-head h1{font-weight:600;font-size:clamp(2.6rem,6.4vw,5rem);line-height:1;margin:1rem 0 1rem}
-.page-head .sub{font-size:1.15rem;color:var(--muted);max-width:36rem}
-.em{font-family:var(--display);font-style:italic;font-weight:500;color:var(--accent);font-variation-settings:"SOFT" 100}
-.h2{font-weight:600}
-.h2 small{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:600;color:var(--muted)}
+/* ---------- Estilos de texto de la marca ---------- */
+.page-head h1,.h2,.hello .name,.exp .card h3,.proj h3,.contact-big,.lead,.quote,.menu a,.sheet h2,.edu h3,.ai-head b,.pager strong,.skill-group h3,#hl,.lbox h2{font-family:var(--font-serif);font-weight:400}
+.page-head{padding:2.5rem 0 2rem}
+.page-head h1{font-size:clamp(44px,6vw,60px);line-height:1;letter-spacing:-.02em;margin:0 0 1rem}
+.page-head .sub{font-size:21px;line-height:30px;color:var(--ink-muted);max-width:34rem}
+.h2{font-size:40px;line-height:42px;letter-spacing:-.01em;margin:4rem 0 1.4rem}
+.h2 small{font-family:var(--font-sans);font-size:12px;line-height:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
+.em{font-family:var(--font-serif);font-style:italic;font-weight:400;color:inherit}
+/* Etiqueta (label) con la regla gruesa encima: firma de la marca */
+.eyebrow{display:block;font-family:var(--font-sans);font-size:12px;line-height:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);padding:0;border:0;background:none;border-radius:0;margin-bottom:1rem}
+.eyebrow::before{content:"";display:block;width:96px;border-top:var(--rule-bar) solid var(--rule);margin-bottom:16px}
+/* Una frase resaltada sobre rosa en los titulares grandes */
+#hl .em,.contact-big .em{display:inline-block;line-height:.98;background:var(--accent);color:var(--on-accent);padding:.02em .1em .04em .06em;border-radius:var(--radius-sm);white-space:nowrap}
+.pbox h4,.facts dt,.pager small,.sheet dt,.avail dt,.companies .cl,.msg .src{font-family:var(--font-sans);font-size:12px;line-height:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
 
-/* Rótulo de sala (sustituye a la etiqueta en mayúsculas) */
-.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:600;color:var(--ink);padding:.3rem .85rem .3rem .4rem;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper)}
-.eyebrow::before{content:"";width:1.1rem;height:1.1rem;border-radius:50%;background:var(--wall);box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* ---------- Logo MR. ---------- */
+.mr{display:inline-flex;align-items:baseline;font-family:var(--font-logo);font-weight:800;letter-spacing:-.06em;line-height:.8;color:var(--ink)}
+.mr i{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--accent);margin-left:.05em}
+.brand{display:inline-flex;align-items:center;text-decoration:none;margin-right:14px}
+.brand .mr{font-size:40px}
+.topbar.tighter .brand{font-size:inherit}
 
-/* Etiquetas que antes iban en mayúsculas y monoespaciada */
-.pbox h4,.facts dt,.skill-group h3,.pager small,.sheet dt,.avail dt,.companies .cl,.companies span:first-child,.msg .src{font-family:var(--sans);text-transform:none;letter-spacing:0;font-weight:600;font-size:.88rem;color:var(--muted)}
-.skill-group h3{font-family:var(--display);font-size:1.35rem;color:var(--ink);font-weight:600;margin-bottom:.6rem}
+/* ---------- Barra superior: panel con borde, enlaces en carril ---------- */
+.topbar{height:68px;background:var(--bg);border:1.5px solid var(--ink);border-radius:var(--radius-lg);box-shadow:none;padding:0 10px 0 20px}
+.links{background:var(--surface);border-radius:var(--radius-pill);padding:4px;gap:2px}
+.links a{color:var(--ink);font-weight:600;font-size:14px;border-radius:var(--radius-pill);padding:.45rem .8rem;transition:background .15s,color .15s}
+.links a:hover{background:var(--hairline);color:var(--ink)}
+.links a[aria-current="page"]{background:var(--ink);color:var(--bg);box-shadow:none}
+.current{font-family:var(--font-sans);font-weight:600}
+.ibtn{border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-weight:700;transition:background .15s,color .15s}
+.ibtn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ibtn.cv{background:var(--ink);border-color:var(--ink);color:var(--bg);text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+.ibtn.cv:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent);filter:none}
+.menu{background:var(--bg)}
+.menu a{font-family:var(--font-serif);font-weight:400;letter-spacing:-.02em;border-bottom:var(--rule-hair) solid var(--rule)}
+.menu a span{font-family:var(--font-sans);font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--ink-muted)}
+.menu a:hover,.menu a[aria-current="page"]{color:var(--ink);background:var(--accent)}
 
-/* Barra superior: plano de sala, sin sombras */
-.topbar{background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;box-shadow:none;height:58px}
-.brand{font-family:var(--display);font-weight:600;font-size:1.08rem;font-variation-settings:"SOFT" 100}
-.links a{color:var(--muted);font-weight:500;font-size:.92rem;border-radius:999px}
-.links a:hover{background:var(--bg2);color:var(--ink)}
-.links a[aria-current="page"]{background:var(--wall);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.current{font-family:var(--sans)}
-.ibtn{border:1.5px solid var(--ink);background:var(--paper);color:var(--ink)}
-.ibtn:hover{border-color:var(--accent);color:var(--accent)}
-.ibtn.cv{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.ibtn.cv:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);filter:none}
-.menu{background:var(--wall)}
-.menu a{font-weight:600;border-bottom:1.5px solid var(--line)}
-.menu a span{font-family:var(--sans);font-weight:600;font-size:.9rem;letter-spacing:0;color:var(--muted)}
-.menu a:hover,.menu a[aria-current="page"]{color:var(--accent)}
+/* ---------- Botones: principal con flecha, contorno y enlace ---------- */
+.btn{min-height:48px;padding:6px 26px;border:0;box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent;color:var(--ink);font-family:var(--font-sans);font-weight:700;font-size:13px;line-height:16px;letter-spacing:.1em;text-transform:uppercase;border-radius:var(--radius-pill);transition:background .15s,color .15s}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:transparent}
+.btn.primary{background:var(--ink);color:var(--bg);box-shadow:none}
+.btn.primary:hover{background:var(--accent);color:var(--on-accent);filter:none}
+.btn.hl{background:var(--ink);color:var(--bg);box-shadow:none}
+.btn.hl:hover{background:var(--accent);color:var(--on-accent);filter:none}
+.cta .btn.primary{gap:16px;padding:6px 6px 6px 26px}
+.cta .btn.primary::after{content:"→";display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bg);color:var(--ink);font-size:18px;letter-spacing:0;transition:background .15s,color .15s}
+.cta .btn.primary:hover::after{background:var(--ink);color:var(--bg)}
+.lnk,#btn-cv2{font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:24px;line-height:32px;letter-spacing:0;text-transform:none;color:var(--ink);background:none;border:0;box-shadow:none;padding:6px 2px;min-height:44px;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-color .15s}
+.lnk:hover,#btn-cv2:hover{background:none;color:var(--ink);text-decoration-color:var(--accent)}
+.cta{align-items:center;gap:1.5rem}
 
-/* Cartelas: papel colgado, esquinas casi rectas */
-.card{background:var(--paper);border:0;border-radius:var(--r);box-shadow:var(--shadow)}
-.tag{background:transparent;color:var(--ink);border:1.5px solid currentColor;font-family:var(--sans);font-weight:600;font-size:.8rem;padding:.18rem .7rem}
-.tag.hl{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.chip{background:var(--paper);border:1.5px solid var(--line);border-radius:6px;font-weight:500}
-.btn{border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:600}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.btn.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);filter:none}
-.btn.hl{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.hl:hover{filter:brightness(1.08);color:var(--accent-ink)}
-.dots li::before{border-radius:1px;width:8px;height:2px;top:.8em;background:var(--accent)}
-.pager{border-top:1.5px solid var(--ink)}
-.pager a{border-radius:6px}
-.pager a:hover{border-color:var(--ink);background:var(--paper)}
-.pager small{font-size:.85rem}
+/* ---------- Etiquetas y chips ---------- */
+.tag{display:inline-flex;align-items:center;background:transparent;color:var(--ink);border:1.5px solid var(--border-strong);border-radius:var(--radius-pill);font-family:var(--font-sans);font-weight:600;font-size:14px;line-height:22px;padding:0 12px}
+.tag.hl{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{background:var(--bg);color:var(--ink);border:1.5px solid var(--border-strong);border-radius:var(--radius-pill);font-weight:600;font-size:14px;line-height:22px;padding:6px 14px}
+.chip i{color:var(--ink-muted);font-weight:500}
+.dots li{color:var(--ink)}
+.dots li::before{top:.75em;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+details.more summary{color:var(--accent-text)}
 
-/* ===== Portada ===== */
-.formula{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:none;font-family:var(--code);font-size:.9rem}
-.formula .fx{background:var(--wall);color:var(--ink);border-radius:3px;box-shadow:inset 0 0 0 1.5px var(--ink);font-family:var(--display);font-style:italic}
-.formula .res.tag.hl{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.formula .caret{background:var(--accent)}
-#hl{font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1;font-variation-settings:"SOFT" 50;color:var(--ink)}
-#hl .em{font-weight:500}
-.hello .hi{font-family:var(--sans);font-size:1rem;color:var(--muted)}
-.hello .name{font-weight:600}
-.hello .title{color:var(--ink);font-weight:500}
-.hello .bio{color:var(--muted)}
+/* ---------- Tarjetas (CvCards): superficie + regla gruesa arriba, sin sombras ---------- */
+.card{background:var(--surface);border:0;border-top:var(--rule-bar) solid var(--rule);border-radius:var(--radius-md);box-shadow:none;padding:24px}
+.pager{border-top:var(--rule-label) solid var(--rule)}
+.pager a{border-radius:var(--radius-md);transition:background .15s,color .15s}
+.pager a:hover{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.pager a:hover small{color:var(--on-accent)}
+.pager strong{font-size:28px;line-height:32px}
 
-/* Vídeos colgados como obras: marco fino de tinta + paspartú blanco */
-.phone,.split-vid .vframe{border:clamp(6px,1.4vw,14px) solid var(--paper);border-radius:2px;outline:clamp(3px,.5vw,5px) solid var(--ink);box-shadow:0 34px 50px -30px rgba(35,26,51,.6);background:#1A1226}
-.phone video,.vframe video{background:#1A1226}
-.phone-ph{background:linear-gradient(160deg,#231A33,#5B1D45 70%,#B0185A);color:#F8DDE8}
-.vsound{background:var(--hl);color:var(--hl-ink);border-radius:999px}
-.vbar i{background:var(--hl)}
-.plaque{margin:1.6rem 0 0;max-width:15rem;padding:.75rem .9rem;background:var(--paper);box-shadow:var(--shadow);border-radius:2px;font-size:.86rem;line-height:1.4;color:var(--muted)}
-.plaque b{display:block;color:var(--ink);font-family:var(--display);font-size:1rem;font-weight:600}
-.split-vid .vcap{font-size:.9rem;color:var(--muted)}
+/* ---------- Portada ---------- */
+.formula{background:var(--surface);border:0;border-radius:var(--radius-md);box-shadow:none;font-family:var(--code);font-size:.9rem}
+.formula .fx{background:var(--bg);color:var(--ink);border-radius:var(--radius-sm);font-family:var(--font-serif);font-size:1.05rem}
+.formula .res.tag.hl{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.formula .caret{background:var(--ink)}
+.hook::before{content:"";display:block;width:96px;border-top:var(--rule-bar) solid var(--rule);margin-bottom:16px}
+#hl{letter-spacing:-.025em;line-height:1.02;color:var(--ink)}
+.hello .hi{font-family:var(--font-sans);font-size:12px;line-height:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
+.hello .name{font-size:40px;line-height:42px;letter-spacing:-.01em;margin:.3rem 0 .4rem}
+.hello .title{font-size:21px;line-height:30px;color:var(--ink)}
+.hello .bio{font-size:16px;line-height:26px;color:var(--ink-muted)}
+/* Vídeo vertical: marco radius-lg, sin sombra */
+.phone-col{position:relative}
+.phone,.split-vid .vframe{border:0;outline:0;border-radius:var(--radius-lg);box-shadow:none;background:var(--ink-900)}
+.phone{width:min(360px,calc(min(66vh,600px)*9/16))}
+.phone video,.vframe video{background:var(--ink-900)}
+.phone-ph{background:var(--ink-900);color:#a8a8a8}
+.phone-ph b{font-family:var(--font-logo);font-weight:800;letter-spacing:-.06em;color:var(--white);font-size:2.2rem}
+.phone-ph b::after{content:"";display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--accent);margin-left:.05em}
+.vsound{background:var(--white);color:var(--ink-900);font-family:var(--font-sans);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-radius:var(--radius-pill)}
+.vbar i{background:var(--accent)}
+.vplay{background:var(--white);color:var(--ink-900)}
+.split-vid .vcap{font-size:14px;line-height:22px;font-weight:500;color:var(--ink-muted)}
 .split-vid .vcap .tag{display:none}
+/* Sello de 24 puntas */
+.stk{position:absolute;z-index:3;top:-34px;left:-44px;width:128px;height:128px;background:var(--accent);color:var(--on-accent);clip-path:polygon(50% 0%,55.7% 6.4%,62.9% 1.7%,66.8% 9.3%,75% 6.7%,76.8% 15.1%,85.4% 14.6%,84.9% 23.2%,93.3% 25%,90.7% 33.2%,98.3% 37.1%,93.6% 44.3%,100% 50%,93.6% 55.7%,98.3% 62.9%,90.7% 66.8%,93.3% 75%,84.9% 76.8%,85.4% 85.4%,76.8% 84.9%,75% 93.3%,66.8% 90.7%,62.9% 98.3%,55.7% 93.6%,50% 100%,44.3% 93.6%,37.1% 98.3%,33.2% 90.7%,25% 93.3%,23.2% 84.9%,14.6% 85.4%,15.1% 76.8%,6.7% 75%,9.3% 66.8%,1.7% 62.9%,6.4% 55.7%,0% 50%,6.4% 44.3%,1.7% 37.1%,9.3% 33.2%,6.7% 25%,15.1% 23.2%,14.6% 14.6%,23.2% 15.1%,25% 6.7%,33.2% 9.3%,37.1% 1.7%,44.3% 6.4%);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--font-sans);font-weight:800;font-size:16px;line-height:18px;letter-spacing:-.02em;transform:rotate(-10deg)}
+/* Empresas */
+.companies{border-top:var(--rule-label) solid var(--rule);border-bottom:var(--rule-hair) solid var(--rule)}
+.companies .logo{border:1.5px dashed var(--border-strong);border-radius:var(--radius-md);background:var(--bg)}
+.companies .logo.has{border:0;background:#fff}
+.companies .logo b{font-family:var(--font-serif);font-weight:400;font-size:1.25rem;color:var(--ink)}
 
-/* Logos de empresas: fichas de papel */
-.companies{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
-.companies .logo{border:1.5px dashed var(--line);border-radius:4px;background:var(--paper)}
-.companies .logo.has{border:0;box-shadow:var(--shadow);background:#fff}
-.companies .logo b{font-family:var(--display);color:var(--ink);font-weight:600}
-
-/* ===== Sobre mí ===== */
-.lead{font-weight:500;font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.2}
-.facts div{border-bottom:1.5px solid var(--line)}
-.facts div:last-child{border-bottom:0}
-.facts.card{padding:.6rem 1.5rem}
-.about-cols p{color:var(--ink)}
-
-/* ===== Experiencia: cada puesto es una obra con su cartela ===== */
-.exp-meta{font-family:var(--sans);font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.exp-meta::after{border-radius:2px;width:14px;height:14px;background:var(--accent);box-shadow:none}
-.exp-meta::before{background:var(--ink);width:1.5px}
-.exp .card{padding:1.8rem 2rem}
-.exp .card h3{font-weight:600}
-.exp .role{color:var(--muted)}
-.exp .role .tag{margin-left:.2rem}
-.exp .figure{background:var(--ink);color:var(--paper);border-radius:3px}
-.exp .figure b{font-family:var(--display);font-weight:600;font-size:2.1rem;font-variant-numeric:lining-nums}
-details.more summary{color:var(--accent)}
-
-/* ===== Proyectos ===== */
-.proj.featured{border-top:0;box-shadow:inset 0 6px 0 var(--accent),var(--shadow)}
-.proj h3{font-weight:600}
-.pbox{background:var(--bg2);border:0;border-radius:3px}
-.pbox.res{background:var(--wall);box-shadow:inset 3px 0 0 var(--ink)}
-.pbox.res p{color:var(--ink)}
-
-/* ===== Formación ===== */
-.edu .ic{background:var(--wall);color:var(--ink);border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink)}
-.edu h3{font-weight:600}
-.certs li{border-bottom:1.5px solid var(--line)}
-
-/* ===== Habilidades: niveles como escala de medida ===== */
-.lvl b{font-weight:600}
-.lvl .segs{gap:3px}
-.lvl .segs i{border-radius:1px;background:var(--line)}
-.lvl .segs i.on{background:var(--ink)}
-.lvl em{font-family:var(--sans);color:var(--muted)}
-.skill-group .lvl{border-bottom:1.5px solid var(--line)}
-
-/* ===== Contacto (sala oscura) ===== */
-.contact-big{font-weight:600}
-.mail{font-family:var(--sans);font-weight:500;background:var(--paper);border:1.5px solid var(--line);border-radius:4px}
-.copied{font-family:var(--sans)}
-
-/* ===== Asistente ===== */
-.fab{background:var(--accent);color:var(--accent-ink);border-radius:999px;box-shadow:0 14px 28px -12px rgba(35,26,51,.55)}
-.ai-pop{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;box-shadow:0 30px 60px -24px rgba(35,26,51,.6)}
-.ai-head{background:var(--ink);color:var(--paper)}
-.ai-head .ibtn{background:transparent;border:1.5px solid currentColor;color:inherit}
-.msg{border-radius:10px}
-.msg.user{background:var(--ink);color:var(--paper)}
-.msg.bot{background:var(--bg2);border:0}
-.chat-form{background:var(--paper)}
-.chat-form input,details.keybox input{background:var(--paper);border:1.5px solid var(--line);color:var(--ink)}
-.quick button{background:var(--paper);border:1.5px solid var(--line)}
-details.keybox{background:var(--paper)}
-
-/* ===== Pie y ventana resumen ===== */
-footer{border-top:1.5px solid var(--ink);color:var(--muted)}
-footer .clock{font-family:var(--sans);font-variant-numeric:tabular-nums}
-.modal{background:rgba(20,14,29,.6)}
-.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:8px}
-
-@media (max-width:760px){
-  .page-head h1{font-size:clamp(2.2rem,11vw,3rem)}
-  .plaque{display:none}
-  .exp .card{padding:1.3rem 1.2rem}
-}
-body.page-contacto .card{box-shadow:inset 0 0 0 1.5px var(--line)}
+/* ---------- Caja de datos (LabelBox) ---------- */
+.lbox{border:var(--rule-label) solid var(--rule);padding:12px 16px 10px;background:var(--bg);color:var(--ink);font-family:var(--font-sans)}
+.lbox h2{margin:0;font-size:40px;line-height:40px;letter-spacing:-.01em}
+.lbox .lsub{font-size:14px;line-height:20px;font-weight:500}
+.lbox .lbar{border-top:var(--rule-bar) solid var(--rule);margin:6px 0}
+.lbox .lmid{border-top:var(--rule-label) solid var(--rule);margin:5px 0}
+.lbox .lrow{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:6px 6px;min-height:44px;font-size:14px;line-height:19px;border:0;background:transparent;color:inherit;width:100%;font-family:inherit;text-align:left;transition:background .15s,color .15s}
+.lbox .lrow+.lrow{border-top:var(--rule-hair) solid var(--rule)}
+.lbox .lrow>span:first-child{font-weight:700}
+.lbox .lrow>span:last-child{text-align:right}
+.lbox button.lrow{cursor:pointer}
+.lbox button.lrow:hover,.lbox button.lrow:focus-visible{background:var(--accent);color:var(--on-accent)}
+.lbox button.lrow:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.lbox .now{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:var(--radius-pill);padding:0 10px;font-size:12px;font-weight:700;margin-left:.4rem}
+.lbox button.lrow:hover .now,.lbox button.lrow:focus-visible .now{background:var(--ink-900);color:var(--white)}
+.lbox small{display:block;font-size:11.5px;line-height:15px;color:var(--ink-muted);margin-top:2px}
 /* Sobre mí, dentro de la portada */
-.about-home .h2{margin:3.5rem 0 1.2rem}
-.facts.facts-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0}
-.about-home{scroll-margin-top:96px}
-.facts-row div{display:block;padding:1.2rem 1.5rem;border-bottom:0;border-right:1.5px solid var(--line)}
-.facts-row div:last-child{border-right:0}
-.facts-row dt{margin-bottom:.3rem;padding:0}
-@media (max-width:760px){.facts.facts-row{grid-template-columns:1fr}.facts-row div{border-right:0;border-bottom:1.5px solid var(--line)}.facts-row div:last-child{border-bottom:0}}
-@media (prefers-reduced-motion:reduce){body{transition:none}}
+.about-home{scroll-margin-top:100px;margin-top:3.5rem;max-width:460px}
+/* Experiencia: caja + tarjetas */
+.exp-layout{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:2.5rem;align-items:start}
+.exp-layout .lbox{position:sticky;top:100px}
+.tl{gap:1.5rem}
+.exp{grid-template-columns:1fr;gap:.5rem;scroll-margin-top:100px}
+.exp-meta{text-align:left;padding:0;font-family:var(--font-sans);font-size:14px;line-height:22px;font-weight:600;color:var(--ink-muted)}
+.exp-meta::before,.exp-meta::after{display:none}
+.exp-meta br{display:none}
+.exp-meta .tag{margin:0 0 0 .5rem}
+.exp .card{transition:background .15s,color .15s}
+.exp.flash .card{background:var(--pink-100);color:var(--ink-900)}
+.exp .card h3{font-size:40px;line-height:42px;letter-spacing:-.01em}
+.exp .role{color:var(--ink-muted);margin:.4rem 0 .8rem}
+.exp .figure{background:var(--ink-900);color:var(--white);border-radius:var(--radius-md);padding:1rem 1.2rem;gap:1rem;align-items:center}
+.exp .figure b{font-family:var(--font-serif);font-weight:400;font-size:64px;line-height:56px;letter-spacing:-.03em;color:var(--pink-500)}
+.exp .figure span{color:#d4d4d4;font-size:14px;line-height:22px}
+/* Proyectos */
+.proj.featured{border-top:var(--rule-bar) solid var(--rule);box-shadow:none}
+.proj h3{font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.01em}
+.pbox{background:var(--bg);border:0;border-radius:var(--radius-sm)}
+.pbox p{color:var(--ink)}
+.pbox.res{background:var(--bg);box-shadow:inset 0 var(--rule-label) 0 var(--rule)}
+/* Formación */
+.edu .ic{background:var(--bg);color:var(--ink);border-radius:50%}
+.edu h3{font-size:28px;line-height:32px}
+.certs li{border-bottom:var(--rule-hair) solid var(--hairline)}
+/* Habilidades: niveles en palabras, sin barras */
+.skill-group h3{font-size:28px;line-height:32px;color:var(--ink);text-transform:none;letter-spacing:-.01em;margin-bottom:1rem}
+.skill-group .lvl{border:0;padding:0}
+/* Contacto */
+.contact-big{font-size:clamp(52px,8vw,88px);line-height:.98;letter-spacing:-.025em}
+.mail{font-family:var(--font-sans);font-weight:600;background:var(--surface);border:0;border-radius:var(--radius-md)}
+.copied{font-family:var(--font-sans);color:var(--accent-text)}
+/* Asistente */
+.fab{background:var(--ink);color:var(--bg);font-family:var(--font-sans);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;box-shadow:none;border:1.5px solid var(--bg)}
+.fab:hover{background:var(--accent);color:var(--on-accent);transform:none}
+.ai-pop{background:var(--bg);border:var(--rule-label) solid var(--rule);border-radius:var(--radius-md);box-shadow:none}
+.ai-head{background:var(--bg);color:var(--ink);border-bottom:var(--rule-bar) solid var(--rule)}
+.ai-head b{font-size:28px;line-height:30px}
+.ai-head small{color:var(--ink-muted);opacity:1}
+.ai-head .ibtn{background:var(--bg);border:1.5px solid var(--ink);color:var(--ink)}
+.msg{border-radius:var(--radius-md)}
+.msg.user{background:var(--ink);color:var(--bg)}
+.msg.bot{background:var(--surface);border:0}
+.chat-box.card{border-top:0;background:var(--bg)}
+.chat-form{background:var(--bg);border-top:var(--rule-hair) solid var(--hairline)}
+.chat-form input,details.keybox input{background:var(--bg);border:1.5px solid var(--border-strong);color:var(--ink);border-radius:var(--radius-md)}
+.quick button{background:var(--bg);border:1.5px solid var(--border-strong);border-radius:var(--radius-pill);font-weight:600}
+.quick button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details.keybox{background:var(--bg)}
+/* Pie con el guiño del ecualizador */
+footer{border-top:var(--rule-label) solid var(--rule);color:var(--ink-muted)}
+footer .clock{font-family:var(--font-sans)}
+.eq{display:inline-flex;align-items:flex-end;gap:6px;height:22px;margin-right:.7rem;vertical-align:-4px}
+.eq i{display:block;width:5px;border-radius:3px;background:var(--ink)}
+.eq i:nth-child(4){background:var(--accent)}
+body.page-inicio .eq i:nth-child(4){background:var(--ink)}
+.modal{background:rgba(11,11,11,.6)}
+.sheet{background:var(--bg);border:var(--rule-label) solid var(--rule);border-radius:var(--radius-md)}
 
+@media (max-width:980px){.exp-layout{grid-template-columns:1fr}.exp-layout .lbox{position:static}}
+@media (max-width:760px){
+  .topbar{height:60px}
+  .brand .mr{font-size:36px}
+  .page-head h1{font-size:44px}
+  .hello .name{font-size:28px;line-height:30px}
+  .hello .title{font-size:16px;line-height:24px}
+  .hello .bio{font-size:14px;line-height:22px}
+  .phone{width:138px}
+  .phone,.split-vid .vframe{border-radius:16px}
+  .stk{width:84px;height:84px;font-size:11px;line-height:12px;top:-26px;left:-26px}
+  .vsound{font-size:10px;letter-spacing:.05em}
+  .home-top{grid-template-areas:"hook hook" "hello phone" "cta cta"}
+  .cta{gap:.5rem 1rem}
+  .cta .btn.primary{flex:0 1 auto}
+  #btn-cv2{font-size:20px}
+  .exp .card h3{font-size:32px;line-height:34px}
+  .exp .figure b{font-size:48px;line-height:44px}
+  .contact-big{font-size:48px}
+  .about-home{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.links a,.ibtn,.btn,.btn::after,.lnk,#btn-cv2,.lbox .lrow,.exp .card,.pager a{transition:none}}
 </style>
 </head>
 <body>
@@ -708,7 +728,7 @@ body.page-contacto .card{box-shadow:inset 0 0 0 1.5px var(--line)}
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="topbar" id="topbar">
-  <a class="brand" href="#/inicio" id="brand">Mariela Rivero Montiel</a>
+  <a class="brand" href="#/inicio" id="brand" aria-label="Mariela Rivero Montiel"><span class="mr" aria-hidden="true">MR<i></i></span></a>
   <nav class="links" id="links" data-i-aria="nav.aria" aria-label="Navegación principal"></nav>
   <div class="current" id="current" aria-hidden="true"></div>
   <div class="actions">
@@ -763,6 +783,7 @@ body.page-contacto .card{box-shadow:inset 0 0 0 1.5px var(--line)}
         </div>
 
         <div class="phone-col">
+          <p class="stk" data-i="stk"></p>
           <div class="phone" id="phone">
             <video id="mainvid" muted loop playsinline autoplay preload="metadata" poster="videos/pitch.jpg" data-i-aria="vid.pitch.aria" aria-label="Vídeo de presentación">
               <source src="videos/pitch.mp4" type="video/mp4">
@@ -777,7 +798,6 @@ body.page-contacto .card{box-shadow:inset 0 0 0 1.5px var(--line)}
               </div>
             </div>
           </div>
-          <p class="plaque"><b>Mariela Rivero Montiel</b><span data-i="plaque.d"></span></p>
         </div>
       </div>
       <div id="home-rest"></div>
@@ -795,7 +815,7 @@ body.page-contacto .card{box-shadow:inset 0 0 0 1.5px var(--line)}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Mariela Rivero Montiel</span>
+    <span><span class="eq" aria-hidden="true"><i style="height:10px"></i><i style="height:18px"></i><i style="height:13px"></i><i style="height:22px"></i><i style="height:15px"></i></span>© 2026 Mariela Rivero Montiel</span>
     <span class="clock" id="clock"></span>
   </div>
 </footer>
@@ -884,7 +904,7 @@ const S = {
   'cv.download': X('Descargar CV', 'Download CV'),
   'cta.exp': X('Ver mi experiencia', 'See my experience'),
   'cta.sum': X('Resumen en 30 s', '30-second summary'),
-  'cta.cv': X('CV', 'CV'),
+  'cta.cv': X('(Descargar CV)', '(Download CV)'),
     'hello.hi': X('Hola, soy', 'Hi, I am'),
   'hello.title': X('Profesional junior en Digital Business, apasionada por los datos.', 'Junior professional in Digital Business, passionate about data.'),
   'hello.bio': X('Empecé en los datos y llegué a las decisiones de negocio. Con base en Data Science, sumé Digital Business para saber qué hacer con los números. He trabajado en Product Marketing en AdTech y diseñé la estrategia de CRM de Sweet Space Museum. Busco roles de análisis e insights, donde los datos se convierten en historias que mueven a las organizaciones.', 'I started in data and ended up in business decisions. With a Data Science base, I added Digital Business to know what to do with the numbers. I have worked in Product Marketing in AdTech and designed the CRM strategy for Sweet Space Museum. I am looking for analytics and insights roles, where data becomes stories that move organizations.'),
@@ -893,21 +913,21 @@ const S = {
   'vid.soon': X('Vídeo próximamente', 'Video coming soon'),
   'vid.play': X('Reproducir', 'Play'),
   'vid.pause': X('Pausar', 'Pause'),
-  'plaque.d': X('Madrid. Presentación en vídeo.', 'Madrid. Video introduction.'),
+  'stk': X('Disponible<br>mayo 2027', 'Available<br>May 2027'),
   'vid.pitch.aria': X('Vídeo de presentación de Mariela', "Mariela's introduction video"),
   'sum.eyebrow': X('Para reclutadores', 'For recruiters'),
   'sum.title': X('Resumen en 30 s', '30-second summary'),
   /* cabeceras */
-  'h.experiencia.e': X('Sala 2', 'Room 2'),
+  'h.experiencia.e': X('Trayectoria', 'Career'),
   'h.experiencia.t': X('Experiencia', 'Experience'),
   'h.experiencia.s': X('Tres equipos, tres sectores: lo que hice en cada uno.', 'Three teams, three sectors: what I did in each one.'),
-  'h.proyectos.e': X('Sala 3', 'Room 3'),
+  'h.proyectos.e': X('Casos', 'Cases'),
   'h.proyectos.t': X('Proyectos', 'Projects'),
   'h.proyectos.s': X('Casos reales y académicos: el reto y qué se consiguió.', 'Real and academic cases: the challenge and what was achieved.'),
-  'h.formacion.e': X('Sala 4', 'Room 4'),
+  'h.formacion.e': X('Estudios', 'Studies'),
   'h.formacion.t': X('Formación', 'Education'),
   'h.formacion.s': X('Una base sólida: administración digital, datos e inteligencia artificial.', 'A solid base: digital business, data and artificial intelligence.'),
-  'h.habilidades.e': X('Sala 5', 'Room 5'),
+  'h.habilidades.e': X('Herramientas', 'Toolkit'),
   'h.habilidades.t': X('Habilidades', 'Skills'),
   'h.habilidades.s': X('Mi caja de herramientas: con niveles honestos.', 'My toolkit: with honest levels.'),
   'h.videos.e': X('07 · En movimiento', '07 · In motion'),
@@ -916,7 +936,7 @@ const S = {
   'h.asistente.e': X('08 · Pregúntale', '08 · Ask'),
   'h.asistente.t': X('Pregúntale a mi CV', 'Ask my CV'),
   'h.asistente.s': X('Respuestas basadas solo en mi perfil: si algo no está, te lo dirá.', 'Answers based only on my profile: if something is missing, it will say so.'),
-  'h.contacto.e': X('Sala 6', 'Room 6'),
+  'h.contacto.e': X('Contacto', 'Contact'),
   'ai.fab': X('Pregúntale a mi CV', 'Ask my CV'),
   'ai.title': X('Asistente de Mariela', "Mariela's assistant"),
   'ai.sub': X('Respuestas basadas solo en su perfil', 'Answers based only on her profile'),
@@ -1219,7 +1239,7 @@ function setTheme(t, persist) {
   $('#ico-moon').style.display = t === 'dark' ? 'none' : '';
   $('#ico-sun').style.display = t === 'dark' ? '' : 'none';
   $('#btn-theme').setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
-  const mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', t === 'dark' ? '#3A1F2C' : '#F6D6DF');
+  const mt = $('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', t === 'dark' ? '#0b0b0b' : '#ffffff');
 }
 
 /* ============================================================
@@ -1246,17 +1266,24 @@ function renderAbout() {
   const es = L === 'es';
   $('#c-sobre-mi').innerHTML = `
     <section class="about-home" id="sobre-mi" aria-labelledby="about-t">
-      <h2 class="h2" id="about-t">${es ? 'Sobre mí' : 'About me'}</h2>
-      <dl class="facts facts-row card">
-        <div><dt>${es ? 'Ubicación' : 'Location'}</dt><dd>Madrid, España${es ? '' : ' (Spain)'}</dd></div>
-        <div><dt>${es ? 'Idiomas' : 'Languages'}</dt><dd>${LANGS.map((l) => esc(v(l.n)) + ' (' + esc(v(l.l)).toLowerCase() + ')').join(', ')}</dd></div>
-        <div><dt>${es ? 'Sectores de interés' : 'Sectors of interest'}</dt><dd>${SECTORS.map((s) => esc(v(s))).join(', ')}</dd></div>
-      </dl>
+      <div class="lbox">
+        <h2 id="about-t">${es ? 'Sobre mí' : 'About me'}</h2>
+        <div class="lsub">${es ? 'Datos básicos' : 'The basics'}</div>
+        <div class="lbar"></div>
+        <div class="lrow"><span>${es ? 'Ubicación' : 'Location'}</span><span>Madrid, España${es ? '' : ' (Spain)'}</span></div>
+        <div class="lrow"><span>${es ? 'Idiomas' : 'Languages'}</span><span>${LANGS.map((l) => esc(v(l.n)) + ' (' + esc(v(l.l)).toLowerCase() + ')').join(', ')}</span></div>
+        <div class="lrow"><span>${es ? 'Sectores de interés' : 'Sectors of interest'}</span><span>${SECTORS.map((s) => esc(v(s))).join(', ')}</span></div>
+        <div class="lmid"></div>
+      </div>
     </section>`;
 }
 function renderExperience() {
-  $('#c-experiencia').innerHTML = head('experiencia') + `<div class="tl">` + EXP.map((e) => `
-    <article class="exp reveal">
+  const es = L === 'es';
+  const box = `<aside class="lbox" aria-labelledby="xp-t"><h2 id="xp-t">${es ? 'En resumen' : 'At a glance'}</h2><div class="lsub">${es ? '3 empresas, 3 sectores' : '3 companies, 3 sectors'}</div><div class="lbar"></div>` +
+    EXP.map((e, i) => `<button class="lrow" type="button" data-x="${i}"><span>${esc(e.co)}</span><span>${esc(v(e.sector))}${e.cur ? `<b class="now">${es ? 'Actual' : 'Current'}</b>` : ''}</span></button>`).join('') +
+    `<div class="lmid"></div><small>${es ? 'Pulsa una fila para ir al detalle.' : 'Select a row to jump to the details.'}</small></aside>`;
+  $('#c-experiencia').innerHTML = head('experiencia') + `<div class="exp-layout">` + box + `<div class="tl">` + EXP.map((e, i) => `
+    <article class="exp reveal" id="xp-${i}" tabindex="-1">
       <div class="exp-meta">${esc(v(e.date))}${e.cur ? `<br><span class="tag hl">${L === 'es' ? 'Actual' : 'Current'}</span>` : ''}</div>
       <div class="card">
         <h3>${esc(e.co)}</h3>
@@ -1265,7 +1292,13 @@ function renderExperience() {
         <ul class="dots">${e.bul.slice(0, 2).map((b) => `<li>${v(b)}</li>`).join('')}</ul>${e.bul.length > 2 ? `<details class="more"><summary>${L === 'es' ? 'Ver más' : 'See more'}</summary><ul class="dots">${e.bul.slice(2).map((b) => `<li>${v(b)}</li>`).join('')}</ul></details>` : ''}
         <div class="chips">${e.tools.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>
       </div>
-    </article>`).join('') + `</div><nav class="pager" id="pager-experiencia"></nav>`;
+    </article>`).join('') + `</div></div><nav class="pager" id="pager-experiencia"></nav>`;
+  $$('#c-experiencia .lrow').forEach((b) => b.addEventListener('click', () => {
+    const a = $('#xp-' + b.dataset.x); if (!a) return;
+    a.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    a.focus({ preventScroll: true });
+    a.classList.add('flash'); setTimeout(() => a.classList.remove('flash'), 1400);
+  }));
 }
 function renderProjects() {
   const es = L === 'es';
@@ -1313,7 +1346,7 @@ function renderSkills() {
   $('#c-habilidades').innerHTML = head('habilidades') + `
     <div class="split">
       <div class="split-main">
-        ${LEVELS.map((gr) => `<div class="card skill-group reveal"><h3>${esc(v(gr.g))}</h3>${gr.items.map((it) => `<div class="lvl"><b>${it.n}</b><span style="display:flex;gap:.8rem;align-items:center"><span class="segs" aria-hidden="true">${[1, 2, 3].map((n) => `<i class="${n <= it.l ? 'on' : ''}"></i>`).join('')}</span><em>${esc(v(LVL_NAME[it.l]))}</em></span></div>`).join('')}</div>`).join('')}
+        ${LEVELS.map((gr) => `<div class="card skill-group reveal"><h3>${esc(v(gr.g))}</h3><div class="chips">${gr.items.map((it) => `<span class="chip">${it.n} <i>· ${esc(v(LVL_NAME[it.l])).toLowerCase()}</i></span>`).join('')}</div></div>`).join('')}
         <div class="card skill-group reveal"><h3>${es ? 'Herramientas' : 'Tools'}</h3><div class="chips">${TOOLS.map((t) => `<span class="chip">${esc(v(t))}</span>`).join('')}</div></div>
         <div class="card skill-group reveal"><h3>${es ? 'Idiomas' : 'Languages'}</h3><div class="chips">${LANGS.map((l) => `<span class="chip">${esc(v(l.n))} <i>· ${esc(v(l.l))}</i></span>`).join('')}</div></div>
       </div>
