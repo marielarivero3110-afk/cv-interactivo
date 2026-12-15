@@ -758,11 +758,6 @@ body.page-inicio .eq i:nth-child(4){background:var(--ink)}
     <div class="wrap">
       <div class="home-top">
         <div class="hook">
-          <div class="formula" id="formula" aria-hidden="true">
-            <span class="fx">fx</span>
-            <span class="ftext"><span id="ftext"></span><span class="caret"></span></span>
-            <span class="tag hl res" id="fres"></span>
-          </div>
           <h2 class="hl" id="hl">
             <span class="hl-row"><span class="hl-line" id="hl1"></span></span>
             <span class="hl-row"><span class="hl-line" id="hl2"></span></span>
@@ -1465,6 +1460,7 @@ function renderHeadline() { HEADLINE[L].forEach((t, i) => { $('#hl' + (i + 1)).i
 let typeTimer = null, typedOnce = false;
 function renderFormula(instant) {
   const f = FORM[L], box = $('#formula'), out = $('#ftext');
+  if (!box) return;   // la fórmula se quitó de la portada (15-12-2026)
   $('#fres').textContent = '→ ' + f.r;
   clearInterval(typeTimer);
   if (instant && typedOnce || reduceMotion) { out.textContent = f.f; box.classList.add('done'); typedOnce = true; return; }

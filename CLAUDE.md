@@ -65,7 +65,7 @@ cv-interactivo/
 
 ### Piezas principales
 - **Barra superior** flotante redondeada: nombre, ES/EN, modo oscuro, «Descargar CV», menú. `layoutNav()` mide si cabe y va pasando a modo compacto (`compact`, `tight`, `tighter`, `tightest`) con menú a pantalla completa. El texto nunca debe partirse en dos líneas.
-- **Portada**: fórmula que se escribe sola (`FORM`), titular en 2 líneas con ajuste automático de tamaño (`fitHead`), nombre, frase, párrafo corto (`hello.bio`), botones «Ver mi experiencia» y «CV», vídeo vertical (silenciado y en bucle; el icono de altavoz lo reinicia con sonido; pausa fuera de pantalla), y un **reel** de logos de empresas que se desplaza solo (`.reel`, pausa al pasar el ratón).
+- **Portada**: (la fórmula `FORM` que se escribía sola se quitó a petición suya; `renderFormula` sale si no existe `#formula`), titular en 2 líneas con ajuste automático de tamaño (`fitHead`), nombre, frase, párrafo corto (`hello.bio`), botones «Ver mi experiencia» y «CV», vídeo vertical (silenciado y en bucle; el icono de altavoz lo reinicia con sonido; pausa fuera de pantalla), y un **reel** de logos de empresas que se desplaza solo (`.reel`, pausa al pasar el ratón).
 - **Proyectos** y **Habilidades**: dos columnas (`.split`): información a la izquierda y vídeo vertical sticky a la derecha (`.split-vid`). **Se mantienen dos columnas también en móvil** (la columna del vídeo se encoge con `clamp`).
 - **Experiencia**: línea del tiempo; se ven 2 viñetas y el resto va en «Ver más» (`details.more`).
 - **Asistente**: botón flotante «Pregúntale a mi CV» (`#ai-fab`) que abre una ventana emergente (`#ai-pop`). Modo básico sin clave con 3 preguntas rápidas verificadas (`QUICK`); modo Gemini si hay clave guardada. Escape la cierra.
