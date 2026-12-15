@@ -518,13 +518,11 @@ html[data-theme="dark"]{
 }
 /* Paredes de cada sala */
 body.page-inicio{--wall:#F6D6DF}
-body.page-sobre-mi{--wall:#D3EBDD}
 body.page-experiencia{--wall:#F6E6B4}
 body.page-proyectos{--wall:#DFD7F3}
 body.page-formacion{--wall:#D2E3F3}
 body.page-habilidades{--wall:#F8D8C4}
 html[data-theme="dark"] body.page-inicio{--wall:#3A1F2C}
-html[data-theme="dark"] body.page-sobre-mi{--wall:#18322A}
 html[data-theme="dark"] body.page-experiencia{--wall:#352C14}
 html[data-theme="dark"] body.page-proyectos{--wall:#29213F}
 html[data-theme="dark"] body.page-formacion{--wall:#172A3D}
@@ -693,6 +691,14 @@ footer .clock{font-family:var(--sans);font-variant-numeric:tabular-nums}
   .exp .card{padding:1.3rem 1.2rem}
 }
 body.page-contacto .card{box-shadow:inset 0 0 0 1.5px var(--line)}
+/* Sobre mí, dentro de la portada */
+.about-home .h2{margin:3.5rem 0 1.2rem}
+.facts.facts-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0}
+.about-home{scroll-margin-top:96px}
+.facts-row div{display:block;padding:1.2rem 1.5rem;border-bottom:0;border-right:1.5px solid var(--line)}
+.facts-row div:last-child{border-right:0}
+.facts-row dt{margin-bottom:.3rem;padding:0}
+@media (max-width:760px){.facts.facts-row{grid-template-columns:1fr}.facts-row div{border-right:0;border-bottom:1.5px solid var(--line)}.facts-row div:last-child{border-bottom:0}}
 @media (prefers-reduced-motion:reduce){body{transition:none}}
 
 </style>
@@ -775,11 +781,11 @@ body.page-contacto .card{box-shadow:inset 0 0 0 1.5px var(--line)}
         </div>
       </div>
       <div id="home-rest"></div>
+      <div id="c-sobre-mi"></div>
       <nav class="pager" id="pg-inicio"></nav>
     </div>
   </section>
 
-  <section class="page" id="p-sobre-mi" data-page="sobre-mi"><div class="wrap" id="c-sobre-mi"></div></section>
   <section class="page" id="p-experiencia" data-page="experiencia"><div class="wrap" id="c-experiencia"></div></section>
   <section class="page" id="p-proyectos" data-page="proyectos"><div class="wrap" id="c-proyectos"></div></section>
   <section class="page" id="p-formacion" data-page="formacion"><div class="wrap" id="c-formacion"></div></section>
@@ -857,7 +863,6 @@ const store = {
 ============================================================ */
 const PAGES = [
   { id: 'inicio', label: X('Inicio', 'Home'), d: X('', '') },
-  { id: 'sobre-mi', label: X('Sobre mí', 'About me'), d: X('Quién soy y qué busco', 'Who I am and what I look for') },
   { id: 'experiencia', label: X('Experiencia', 'Experience'), d: X('Tres equipos, tres sectores', 'Three teams, three sectors') },
   { id: 'proyectos', label: X('Proyectos', 'Projects'), d: X('Retos y resultados', 'Challenges and results') },
   { id: 'formacion', label: X('Formación', 'Education'), d: X('Estudios y certificados', 'Degrees and certificates') },
@@ -893,19 +898,16 @@ const S = {
   'sum.eyebrow': X('Para reclutadores', 'For recruiters'),
   'sum.title': X('Resumen en 30 s', '30-second summary'),
   /* cabeceras */
-  'h.sobre-mi.e': X('Sala 2', 'Room 2'),
-  'h.sobre-mi.t': X('Sobre mí', 'About me'),
-  'h.sobre-mi.s': X('Datos y negocio: una combinación que me gusta explicar con claridad.', 'Data and business: a combination I like to explain clearly.'),
-  'h.experiencia.e': X('Sala 3', 'Room 3'),
+  'h.experiencia.e': X('Sala 2', 'Room 2'),
   'h.experiencia.t': X('Experiencia', 'Experience'),
   'h.experiencia.s': X('Tres equipos, tres sectores: lo que hice en cada uno.', 'Three teams, three sectors: what I did in each one.'),
-  'h.proyectos.e': X('Sala 4', 'Room 4'),
+  'h.proyectos.e': X('Sala 3', 'Room 3'),
   'h.proyectos.t': X('Proyectos', 'Projects'),
   'h.proyectos.s': X('Casos reales y académicos: el reto y qué se consiguió.', 'Real and academic cases: the challenge and what was achieved.'),
-  'h.formacion.e': X('Sala 5', 'Room 5'),
+  'h.formacion.e': X('Sala 4', 'Room 4'),
   'h.formacion.t': X('Formación', 'Education'),
   'h.formacion.s': X('Una base sólida: administración digital, datos e inteligencia artificial.', 'A solid base: digital business, data and artificial intelligence.'),
-  'h.habilidades.e': X('Sala 6', 'Room 6'),
+  'h.habilidades.e': X('Sala 5', 'Room 5'),
   'h.habilidades.t': X('Habilidades', 'Skills'),
   'h.habilidades.s': X('Mi caja de herramientas: con niveles honestos.', 'My toolkit: with honest levels.'),
   'h.videos.e': X('07 · En movimiento', '07 · In motion'),
@@ -914,7 +916,7 @@ const S = {
   'h.asistente.e': X('08 · Pregúntale', '08 · Ask'),
   'h.asistente.t': X('Pregúntale a mi CV', 'Ask my CV'),
   'h.asistente.s': X('Respuestas basadas solo en mi perfil: si algo no está, te lo dirá.', 'Answers based only on my profile: if something is missing, it will say so.'),
-  'h.contacto.e': X('Sala 7', 'Room 7'),
+  'h.contacto.e': X('Sala 6', 'Room 6'),
   'ai.fab': X('Pregúntale a mi CV', 'Ask my CV'),
   'ai.title': X('Asistente de Mariela', "Mariela's assistant"),
   'ai.sub': X('Respuestas basadas solo en su perfil', 'Answers based only on her profile'),
@@ -1140,9 +1142,11 @@ function layoutNav() {
 let current = 'inicio';
 function updateRoute() {
   const raw = location.hash.replace(/^#\/?/, '').split('?')[0];
+  const toAbout = raw === 'sobre-mi';   // la antigua página «Sobre mí» ahora es una sección de la portada
   let id = PAGES.some((p) => p.id === raw) ? raw : 'inicio';
   if (raw !== id) { try { history.replaceState(null, '', '#/' + id); } catch (e) { try { location.hash = '#/' + id; } catch (e2) { /* vista previa sin historial */ } } }
   showPage(id);
+  if (toAbout) { const t = $('#sobre-mi'); if (t) t.scrollIntoView(); }
 }
 function showPage(id) {
   const changed = id !== current;
@@ -1240,20 +1244,15 @@ function renderHomeRest() {
 
 function renderAbout() {
   const es = L === 'es';
-  $('#c-sobre-mi').innerHTML = head('sobre-mi') + `
-    <p class="lead reveal">${es ? 'Una profesional junior en <span class="em">Digital Business</span>, apasionada por los datos.' : 'A junior professional in <span class="em">Digital Business</span>, passionate about data.'}</p>
-    <div class="about-cols">
-      <div class="reveal">
-        <p>${es ? 'Mi base está en <b>Data Science</b>; le sumé <b>Digital Business</b> para entender no solo qué dicen los números, sino qué hacer con ellos.' : 'My foundation is in <b>Data Science</b>; I added <b>Digital Business</b> to understand not only what the numbers say, but what to do with them.'}</p>
-        <p>${es ? 'Busco roles de <b>análisis e insights</b>, donde los datos se convierten en decisiones.' : 'I am looking for <b>analytics and insights</b> roles, where data becomes decisions.'}</p>
-      </div>
-      <dl class="facts card reveal">
+  $('#c-sobre-mi').innerHTML = `
+    <section class="about-home" id="sobre-mi" aria-labelledby="about-t">
+      <h2 class="h2" id="about-t">${es ? 'Sobre mí' : 'About me'}</h2>
+      <dl class="facts facts-row card">
         <div><dt>${es ? 'Ubicación' : 'Location'}</dt><dd>Madrid, España${es ? '' : ' (Spain)'}</dd></div>
-        <div><dt>${es ? 'Idiomas' : 'Languages'}</dt><dd>${LANGS.map((l) => esc(v(l.n)) + ' (' + esc(v(l.l)).toLowerCase() + ')').join(' · ')}</dd></div>
-        <div><dt>${es ? 'Sectores' : 'Sectors'}</dt><dd>${SECTORS.map((s) => esc(v(s))).join(' · ')}</dd></div>
+        <div><dt>${es ? 'Idiomas' : 'Languages'}</dt><dd>${LANGS.map((l) => esc(v(l.n)) + ' (' + esc(v(l.l)).toLowerCase() + ')').join(', ')}</dd></div>
+        <div><dt>${es ? 'Sectores de interés' : 'Sectors of interest'}</dt><dd>${SECTORS.map((s) => esc(v(s))).join(', ')}</dd></div>
       </dl>
-    </div>
-    <nav class="pager" id="pager-sobre-mi"></nav>`;
+    </section>`;
 }
 function renderExperience() {
   $('#c-experiencia').innerHTML = head('experiencia') + `<div class="tl">` + EXP.map((e) => `
