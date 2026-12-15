@@ -608,13 +608,14 @@ details.more summary{color:var(--accent-text)}
 .phone-ph{background:var(--ink-900);color:#a8a8a8}
 .phone-ph b{font-family:var(--font-logo);font-weight:800;letter-spacing:-.06em;color:var(--white);font-size:2.2rem}
 .phone-ph b::after{content:"";display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--accent);margin-left:.05em}
-.vsound{background:var(--white);color:var(--ink-900);font-family:var(--font-sans);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-radius:var(--radius-pill)}
+.vui{flex-direction:row;align-items:center;gap:.6rem}
+.vui .vrow{flex:1}
+.vsound{order:2;flex:none;width:36px;height:36px;padding:0;display:grid;place-items:center;background:var(--white);color:var(--ink-900);border-radius:50%}
+.vsound:hover{background:var(--accent);color:var(--on-accent)}
 .vbar i{background:var(--accent)}
 .vplay{background:var(--white);color:var(--ink-900)}
 .split-vid .vcap{font-size:14px;line-height:22px;font-weight:500;color:var(--ink-muted)}
 .split-vid .vcap .tag{display:none}
-/* Sello de 24 puntas */
-.stk{position:absolute;z-index:3;top:-34px;left:-44px;width:128px;height:128px;background:var(--accent);color:var(--on-accent);clip-path:polygon(50% 0%,55.7% 6.4%,62.9% 1.7%,66.8% 9.3%,75% 6.7%,76.8% 15.1%,85.4% 14.6%,84.9% 23.2%,93.3% 25%,90.7% 33.2%,98.3% 37.1%,93.6% 44.3%,100% 50%,93.6% 55.7%,98.3% 62.9%,90.7% 66.8%,93.3% 75%,84.9% 76.8%,85.4% 85.4%,76.8% 84.9%,75% 93.3%,66.8% 90.7%,62.9% 98.3%,55.7% 93.6%,50% 100%,44.3% 93.6%,37.1% 98.3%,33.2% 90.7%,25% 93.3%,23.2% 84.9%,14.6% 85.4%,15.1% 76.8%,6.7% 75%,9.3% 66.8%,1.7% 62.9%,6.4% 55.7%,0% 50%,6.4% 44.3%,1.7% 37.1%,9.3% 33.2%,6.7% 25%,15.1% 23.2%,14.6% 14.6%,23.2% 15.1%,25% 6.7%,33.2% 9.3%,37.1% 1.7%,44.3% 6.4%);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--font-sans);font-weight:800;font-size:16px;line-height:18px;letter-spacing:-.02em;transform:rotate(-10deg)}
 /* Empresas */
 .companies{border-top:var(--rule-label) solid var(--rule);border-bottom:var(--rule-hair) solid var(--rule)}
 .companies .logo{border:1.5px dashed var(--border-strong);border-radius:var(--radius-md);background:var(--bg)}
@@ -638,7 +639,7 @@ details.more summary{color:var(--accent-text)}
 .lbox button.lrow:hover .now,.lbox button.lrow:focus-visible .now{background:var(--ink-900);color:var(--white)}
 .lbox small{display:block;font-size:11.5px;line-height:15px;color:var(--ink-muted);margin-top:2px}
 /* Sobre mí, dentro de la portada */
-.about-home{scroll-margin-top:100px;margin-top:3.5rem;max-width:460px}
+.about-home{scroll-margin-top:100px;margin-top:3.5rem}
 /* Experiencia: caja + tarjetas */
 .exp-layout{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:2.5rem;align-items:start}
 .exp-layout .lbox{position:sticky;top:100px}
@@ -709,8 +710,8 @@ body.page-inicio .eq i:nth-child(4){background:var(--ink)}
   .hello .bio{font-size:14px;line-height:22px}
   .phone{width:138px}
   .phone,.split-vid .vframe{border-radius:16px}
-  .stk{width:84px;height:84px;font-size:11px;line-height:12px;top:-26px;left:-26px}
-  .vsound{font-size:10px;letter-spacing:.05em}
+  .vsound{width:26px;height:26px}
+  .vsound svg{width:13px;height:13px}
   .home-top{grid-template-areas:"hook hook" "hello phone" "cta cta"}
   .cta{gap:.5rem 1rem}
   .cta .btn.primary{flex:0 1 auto}
@@ -718,7 +719,6 @@ body.page-inicio .eq i:nth-child(4){background:var(--ink)}
   .exp .card h3{font-size:32px;line-height:34px}
   .exp .figure b{font-size:48px;line-height:44px}
   .contact-big{font-size:48px}
-  .about-home{max-width:none}
 }
 @media (prefers-reduced-motion:reduce){.links a,.ibtn,.btn,.btn::after,.lnk,#btn-cv2,.lbox .lrow,.exp .card,.pager a{transition:none}}
 </style>
@@ -783,7 +783,6 @@ body.page-inicio .eq i:nth-child(4){background:var(--ink)}
         </div>
 
         <div class="phone-col">
-          <p class="stk" data-i="stk"></p>
           <div class="phone" id="phone">
             <video id="mainvid" muted loop playsinline autoplay preload="metadata" poster="videos/pitch.jpg" data-i-aria="vid.pitch.aria" aria-label="Vídeo de presentación">
               <source src="videos/pitch.mp4" type="video/mp4">
@@ -791,7 +790,7 @@ body.page-inicio .eq i:nth-child(4){background:var(--ink)}
             <div class="phone-ph"><b>Mariela</b><span data-i="vid.soon"></span></div>
             <button class="vplay" id="vplay" type="button" data-i-aria="vid.play" aria-label="Reproducir">▶</button>
             <div class="vui">
-              <button class="vsound" id="vsound" type="button"><span data-i="vid.listen"></span><span aria-hidden="true">🔊</span></button>
+              <button class="vsound" id="vsound" type="button" data-i-aria="vid.listen" aria-label="Activar sonido"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg></button>
               <div class="vrow">
                 <button class="vpause" id="vpause" type="button" data-i-aria="vid.pause" aria-label="Pausar">❚❚</button>
                 <div class="vbar" aria-hidden="true"><i id="vprog"></i></div>
@@ -909,11 +908,10 @@ const S = {
   'hello.title': X('Profesional junior en Digital Business, apasionada por los datos.', 'Junior professional in Digital Business, passionate about data.'),
   'hello.bio': X('Empecé en los datos y llegué a las decisiones de negocio. Con base en Data Science, sumé Digital Business para saber qué hacer con los números. He trabajado en Product Marketing en AdTech y diseñé la estrategia de CRM de Sweet Space Museum. Busco roles de análisis e insights, donde los datos se convierten en historias que mueven a las organizaciones.', 'I started in data and ended up in business decisions. With a Data Science base, I added Digital Business to know what to do with the numbers. I have worked in Product Marketing in AdTech and designed the CRM strategy for Sweet Space Museum. I am looking for analytics and insights roles, where data becomes stories that move organizations.'),
   'hello.avail': X('Disponible · Incorporación may/jun 2027', 'Available · Starting May/Jun 2027'),
-  'vid.listen': X('Escúchame', 'Listen to me'),
+  'vid.listen': X('Activar sonido', 'Turn sound on'),
   'vid.soon': X('Vídeo próximamente', 'Video coming soon'),
   'vid.play': X('Reproducir', 'Play'),
   'vid.pause': X('Pausar', 'Pause'),
-  'stk': X('Disponible<br>mayo 2027', 'Available<br>May 2027'),
   'vid.pitch.aria': X('Vídeo de presentación de Mariela', "Mariela's introduction video"),
   'sum.eyebrow': X('Para reclutadores', 'For recruiters'),
   'sum.title': X('Resumen en 30 s', '30-second summary'),
@@ -1497,7 +1495,8 @@ const phone = $('#phone'), mv = $('#mainvid');
 let userPaused = false;
 function mvPlay() { const p = mv.play(); if (p && p.catch) p.catch(() => phone.classList.add('blocked')); }
 function resumeMain() { if (userPaused || phone.classList.contains('nov')) return; mv.muted = true; updateSoundBtn(); mvPlay(); }
-function updateSoundBtn() { const b = $('#vsound'); b.innerHTML = `<span>${esc(v(S[mv.muted ? 'vid.listen' : 'vid.mute']))}</span><span aria-hidden="true">${mv.muted ? '🔊' : '🔇'}</span>`; }
+const ICO_SOUND_OFF = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>', ICO_SOUND_ON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+function updateSoundBtn() { const b = $('#vsound'); b.setAttribute('aria-label', v(S[mv.muted ? 'vid.listen' : 'vid.mute'])); b.setAttribute('aria-pressed', mv.muted ? 'false' : 'true'); b.innerHTML = mv.muted ? ICO_SOUND_OFF : ICO_SOUND_ON; }
 S['vid.mute'] = X('Silenciar', 'Mute');
 function pauseAllVideos() { $$('video').forEach((x) => { if (!x.paused) x.pause(); }); }
 function initHomeVideo() {
